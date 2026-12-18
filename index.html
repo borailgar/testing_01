@@ -2,877 +2,1088 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Yemek & Antrenman" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>3 Günlük Yemek ve Antrenman Asistanı</title>
   <style>
     :root {
-      --bg: #f7f5f0;
-      --surface: #ffffff;
-      --soft: #f0ece3;
-      --border: #dcd5c6;
-      --text: #1c221e;
-      --muted: #525c55;
-      --green: #1b6b4d;
-      --green-soft: #e9f4ef;
-      --green-border: #b3dac8;
-      --amber: #d97706;
-      --amber-dark: #9a4a06;
-      --amber-soft: #fef5e7;
-      --amber-border: #f5cfa0;
-      --shadow: 0 8px 24px rgba(28, 34, 30, 0.08);
-      --r-lg: 22px;
-      --r-md: 16px;
-      --r-sm: 12px;
+      --bg-light: #f8fafc;
+      --card-light: #ffffff;
+      --text-light: #0f172a;
+      --muted-light: #475569;
+      --border-light: #e2e8f0;
+      --accent-green: #059669;
+      --accent-green-soft: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+
+      --bg-dark: #0b1120;
+      --card-dark: #131c2e;
+      --card-dark-elev: #1b273d;
+      --border-dark: #25334d;
+      --text-dark: #f1f5f9;
+      --muted-dark: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.45;
-      overflow-x: hidden;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 40px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-dark);
     }
 
-    /* Üst Yapışkan Başlık */
-    .top-header {
+    /* Header & Tabs */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px 10px;
     }
-
-    .header-wrap {
-      max-width: 500px;
+    body.dark-mode .topbar {
+      background: rgba(11, 17, 32, 0.92);
+      border-bottom-color: var(--border-dark);
+    }
+    .topbar-inner {
+      max-width: 720px;
       margin: 0 auto;
     }
-
     .app-title {
-      margin: 0 0 10px 0;
-      font-size: 20px;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--green);
-      text-align: center;
       letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-
-    .top-tabs {
+    .app-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+    body.dark-mode .app-badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-blue);
+    }
+    .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--soft);
-      padding: 5px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--border);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
     }
-
+    body.dark-mode .tabs {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+    }
     .tab-btn {
-      appearance: none;
       border: none;
       background: transparent;
-      color: var(--muted);
-      font-size: 16px;
-      font-weight: 800;
-      padding: 12px 10px;
-      min-height: 48px;
-      border-radius: var(--r-sm);
+      color: var(--muted-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: all 0.2s ease;
     }
-
+    body.dark-mode .tab-btn {
+      color: var(--muted-dark);
+    }
     .tab-btn.active {
-      background: var(--green);
+      background: #ffffff;
+      color: var(--text-light);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    body.dark-mode .tab-btn.active {
+      background: var(--card-dark-elev);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(27, 107, 77, 0.28);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
-    /* Ana Alan */
     .container {
-      max-width: 500px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 16px 14px;
+      padding: 16px;
     }
+    .section { display: none; }
+    .section.active { display: block; }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-      animation: fadeIn 0.18s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Kart */
+    /* Cards - Light (Meals & Marinasyon) */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      margin-bottom: 22px;
+      background: var(--card-light);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
-
-    .card-head {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-head.green {
-      background: var(--green-soft);
-      border-bottom-color: var(--green-border);
-    }
-
-    .card-head.amber {
-      background: var(--amber-soft);
-      border-bottom-color: var(--amber-border);
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--text);
-    }
-
-    .card-subtitle {
-      margin: 6px 0 0 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .card-body {
-      padding: 16px;
-    }
-
-    /* Karusel Araç Çubuğu */
-    .carousel-toolbar {
+    .card-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-
-    .swipe-hint {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .carousel-counter {
-      background: var(--green);
-      color: #ffffff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 14px;
+    .meal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+    .meal-tag.amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pill-count {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
       white-space: nowrap;
     }
-
-    .carousel-outer {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .pill-count.warn {
+      background: #b45309;
     }
 
+    /* Carousel for Meal 2 */
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background: #f1f5f9;
+      margin-bottom: 12px;
+    }
     .carousel-track {
       display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      width: 100%;
-      border-radius: var(--r-md);
-      border: 1.5px solid var(--border);
-      background: #faf8f4;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
     }
-
-    .carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-
     .slide {
-      flex: 0 0 100%;
-      width: 100%;
-      scroll-snap-align: start;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .slide-head {
-      text-align: center;
-    }
-
-    .slide-title {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .slide-sub {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      color: var(--green);
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-
-    /* Görsel Kutusu */
-    .photo-box {
+      min-width: 100%;
       position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--soft);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     }
-
-    .photo-box img {
+    .slide-top-label {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .slide-top-label span.step {
+      background: rgba(255,255,255,0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .slide img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
       display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #e2e8f0;
     }
-
-    .photo-fallback {
-      display: none;
-      position: absolute;
-      inset: 0;
-      padding: 16px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
-      background: var(--soft);
-    }
-
-    .photo-box.is-missing img {
-      display: none;
-    }
-
-    .photo-box.is-missing .photo-fallback {
-      display: flex;
-    }
-
-    /* Büyük Yüksek Kontrastlı Gramaj Rozetleri */
-    .gram-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .gram-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .gram-badge {
-      padding: 11px 12px;
-      border-radius: 12px;
-      color: #ffffff;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: 0.01em;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .gram-chicken { background: #1b6b4d; }
-    .gram-potato  { background: #d97706; }
-    .gram-rice    { background: #1e40af; }
-    .gram-veg     { background: #2f5e3f; }
-    .gram-beef    { background: #7c2d12; }
-
-    /* Anneye Kısa Not */
-    .mom-note {
-      margin: 0;
+    .slide-caption {
+      background: #fff;
       padding: 12px 14px;
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: var(--r-sm);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border-light);
     }
-
-    /* Ok Tuşları ve Noktalar */
-    .nav-arrow {
-      position: absolute;
-      top: 42%;
-      z-index: 5;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--text);
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1;
+    .gram-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
     }
-
-    .nav-arrow.prev { left: 6px; }
-    .nav-arrow.next { right: 6px; }
-    .nav-arrow:disabled { opacity: 0.35; cursor: default; }
-
+    .gram-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .nav-btn {
+      border: 1px solid var(--border-light);
+      background: #fff;
+      color: var(--text-light);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
     .dots {
       display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 14px 0 18px;
+      gap: 6px;
     }
-
     .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: none;
-      padding: 0;
-      background: #cbc4b6;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .dot.active {
-      background: var(--green);
-      transform: scale(1.25);
-    }
-
-    /* Öğün 3 Uyarı Bandı */
-    .alert-banner {
-      background: var(--amber);
-      color: #ffffff;
-      border-radius: var(--r-md);
-      padding: 14px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 900;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
-    }
-
-    /* Kontrol Kutuları */
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px;
-      background: var(--soft);
-      border: 2px solid var(--border);
-      border-radius: var(--r-md);
-      cursor: pointer;
-      user-select: none;
-      margin-top: 10px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .check-row input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .check-box {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 2.5px solid #7f786c;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .check-box svg {
-      width: 20px;
-      height: 20px;
-      color: #ffffff;
-      opacity: 0;
-      transform: scale(0.6);
-      transition: all 0.15s ease;
-    }
-
-    .check-row.checked {
-      background: var(--green-soft);
-      border-color: var(--green);
-    }
-
-    .check-row.checked .check-box {
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .check-row.checked .check-box svg {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .check-row.checked .check-title {
-      text-decoration: line-through;
-      color: #5b6660;
-    }
-
-    .check-title {
-      display: block;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .check-sub {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Sıfırla Butonu */
-    .btn-reset {
-      width: 100%;
-      margin-top: 16px;
-      min-height: 52px;
-      padding: 13px 16px;
-      border-radius: var(--r-md);
-      border: 2px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      background: #1c221e;
-      color: #ffffff;
-      padding: 10px 20px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
-      font-size: 15px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.active {
+      width: 22px;
+      background: var(--accent-green);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .info-box {
+      background: var(--accent-green-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .info-box.warn {
+      background: var(--accent-amber-soft);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .simple-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+    .simple-list li {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .simple-list li strong.amt {
+      background: #0f172a;
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    /* Marinasyon Multiplier */
+    .mult-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .mult-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .mult-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .recipe-card h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .recipe-card p {
+      font-size: 0.88rem;
+      color: var(--muted-light);
+      margin-top: 6px;
+    }
+
+    /* Workout Section (Professional Dark Theme) */
+    .workout-intro {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .workout-intro h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .equip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .equip-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    .day-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .day-btn {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      color: var(--muted-dark);
+      border-radius: 11px;
+      padding: 10px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .day-btn span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.8;
+    }
+    .day-btn.active {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-color: var(--accent-blue);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .day-panel { display: none; }
+    .day-panel.active { display: block; }
+
+    .protocol-note {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .protocol-note strong { color: #e0f2fe; }
+
+    .group-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-dark);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-dark);
+    }
+    .group-label.bench {
+      color: var(--accent-emerald);
+    }
+
+    .ex-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .ex-card.bench-card {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--card-dark) 100%);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .ex-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .ex-angle {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .set-badge {
+      background: var(--card-dark-elev);
+      border: 1px solid #334155;
+      color: var(--accent-blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ex-card.bench-card .set-badge {
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .ex-cue {
+      font-size: 0.84rem;
+      color: var(--muted-dark);
+      line-height: 1.48;
     }
   </style>
 </head>
 <body>
 
-  <!-- ÜST YAPIŞKAN BAŞLIK VE 2 SEKME -->
-  <header class="top-header">
-    <div class="header-wrap">
-      <h1 class="app-title">3 Günlük Yemek ve Antrenman Asistanı</h1>
-      <nav class="top-tabs" aria-label="Ana sekmeler">
-        <button type="button" id="tab-btn-meals" class="tab-btn active" onclick="switchTab('meals')">
-          Öğünler (3 Günlük)
-        </button>
-        <button type="button" id="tab-btn-workout" class="tab-btn" onclick="switchTab('workout')">
-          Antrenman
-        </button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="app-title">
+        <span>Beslenme & Antrenman</span>
+        <span class="app-badge" id="mode-badge">3 Günlük Plan</span>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('meals', this)">Öğünler</button>
+        <button class="tab-btn" onclick="switchTab('marinasyon', this)">Marinasyon</button>
+        <button class="tab-btn" onclick="switchTab('workout', this)">Antrenman</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- ==================== SEKME 1: ÖĞÜNLER ==================== -->
-    <section id="panel-meals" class="tab-panel active">
+    <!-- ==================== ÖĞÜNLER (ANNEN İÇİN SADE) ==================== -->
+    <section id="meals" class="section active">
 
-      <!-- BÖLÜM 1: ÖĞÜN 2 -->
-      <article class="card">
-        <div class="card-head green">
-          <h2 class="card-title">Öğün 2 (3 Eşit Kaba Bölünür)</h2>
-          <p class="card-subtitle">3 Günlük Hazırlık • Yana kaydırıp 3 seçenekten birini seçin</p>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="meal-tag">3 Günlük Hazırlık</span>
+            <h2 class="card-title">Öğün 2 — Tavuk & Karbonhidrat</h2>
+          </div>
+          <div class="pill-count">3 Eşit Kap</div>
         </div>
 
-        <div class="card-body">
-          <div class="carousel-toolbar">
-            <span class="swipe-hint">👉 Yana kaydırın veya okları kullanın</span>
-            <span id="carousel-counter" class="carousel-counter">1 / 3</span>
-          </div>
-
-          <div class="carousel-outer">
-            <button type="button" id="arrow-prev" class="nav-arrow prev" aria-label="Önceki seçenek" onclick="moveSlide(-1)">‹</button>
-
-            <div id="carousel-track" class="carousel-track">
-
-              <!-- SLAYT 1 -->
-              <div class="slide">
-                <div class="slide-head">
-                  <h3 class="slide-title">1/3 - Fırında Patates + Fırında Sebze</h3>
-                  <span class="slide-sub">Fırında Tavuk + Patates + Sebze</span>
-                </div>
-
-                <div class="photo-box">
-                  <img src="1.jpg" alt="1/3 - Fırında Patates + Fırında Sebze: 750 gr Tavuk, 820 gr Patates (Çiğ)" onerror="this.parentElement.classList.add('is-missing')" />
-                  <div class="photo-fallback">
-                    Görsel bulunamadı.<br />
-                    <code>1.jpg</code> dosyasını bu HTML dosyasıyla aynı klasöre koyun.
-                  </div>
-                </div>
-
-                <div class="gram-grid">
-                  <div class="gram-row-2">
-                    <div class="gram-badge gram-chicken">750 gr Tavuk</div>
-                    <div class="gram-badge gram-potato">820 gr Patates (Çiğ)</div>
-                  </div>
-                  <div class="gram-badge gram-veg">Fırında Sebze (Brokoli, Karnabahar, Havuç)</div>
-                </div>
-
-                <p class="mom-note">
-                  Hepsi fırında pişirilip 3 eşit kaba bölünür.
-                </p>
+        <div class="carousel-wrap" id="mealCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1 -->
+            <div class="slide">
+              <div class="slide-top-label">
+                <span>1. Fırında Tavuk + Patates + Sebze</span>
+                <span class="step">1 / 3</span>
               </div>
-
-              <!-- SLAYT 2 -->
-              <div class="slide">
-                <div class="slide-head">
-                  <h3 class="slide-title">2/3 - Sebzesiz (Sebze Ayrı Haşlama)</h3>
-                  <span class="slide-sub">Kaplarda Tavuk &amp; Patates • Haşlama Sebze Ayrı</span>
+              <img src="1.jpg" alt="3 eşit kaba bölünmüş tavuk, patates ve sebze" />
+              <div class="slide-caption">
+                <div class="gram-row">
+                  <span class="gram-chip">750 gr Tavuk</span>
+                  <span class="gram-chip">820 gr Çiğ Patates</span>
+                  <span class="gram-chip">Fırında Sebze</span>
                 </div>
-
-                <div class="photo-box">
-                  <img src="2.jpg" alt="2/3 - Sebzesiz (Sebze Ayrı Haşlama): 750 gr Tavuk, 820 gr Patates (Çiğ)" onerror="this.parentElement.classList.add('is-missing')" />
-                  <div class="photo-fallback">
-                    Görsel bulunamadı.<br />
-                    <code>2.jpg</code> dosyasını bu HTML dosyasıyla aynı klasöre koyun.
-                  </div>
-                </div>
-
-                <div class="gram-grid">
-                  <div class="gram-row-2">
-                    <div class="gram-badge gram-chicken">750 gr Tavuk</div>
-                    <div class="gram-badge gram-potato">820 gr Patates (Çiğ)</div>
-                  </div>
-                  <div class="gram-badge gram-veg">Haşlama Sebze Ayrı</div>
-                </div>
-
-                <p class="mom-note">
-                  Kaplarda sadece tavuk &amp; patates olur, haşlanmış sebze ayrı kapta yanda durur.
-                </p>
+                Hepsi fırında birlikte pişirilir ve <strong>3 eşit saklama kabına</strong> bölünür.
               </div>
-
-              <!-- SLAYT 3 -->
-              <div class="slide">
-                <div class="slide-head">
-                  <h3 class="slide-title">3/3 - Patatessiz - 180 gr Basmati Pirinçli</h3>
-                  <span class="slide-sub">3 Eşit Kap: Tavuk, Sebze &amp; Basmati</span>
-                </div>
-
-                <div class="photo-box">
-                  <img src="3.jpg" alt="3/3 - Patatessiz - 180 gr Basmati Pirinçli: 750 gr Tavuk, 180 gr Basmati Pirinç (Çiğ)" onerror="this.parentElement.classList.add('is-missing')" />
-                  <div class="photo-fallback">
-                    Görsel bulunamadı.<br />
-                    <code>3.jpg</code> dosyasını bu HTML dosyasıyla aynı klasöre koyun.
-                  </div>
-                </div>
-
-                <div class="gram-grid">
-                  <div class="gram-row-2">
-                    <div class="gram-badge gram-chicken">750 gr Tavuk</div>
-                    <div class="gram-badge gram-rice">180 gr Basmati Pirinç (Çiğ)</div>
-                  </div>
-                  <div class="gram-badge gram-veg">Sebze</div>
-                </div>
-
-                <p class="mom-note">
-                  3 eşit kaba tavuk, sebze ve pişmiş basmati pirinç paylaştırılır.
-                </p>
-              </div>
-
             </div>
 
-            <button type="button" id="arrow-next" class="nav-arrow next" aria-label="Sonraki seçenek" onclick="moveSlide(1)">›</button>
-          </div>
+            <!-- Slide 2 -->
+            <div class="slide">
+              <div class="slide-top-label">
+                <span>2. Sebzesiz (Sebze Ayrı Haşlama)</span>
+                <span class="step">2 / 3</span>
+              </div>
+              <img src="2.jpg" alt="Kaplarda sadece tavuk ve patates, haşlama sebze ayrı" />
+              <div class="slide-caption">
+                <div class="gram-row">
+                  <span class="gram-chip">750 gr Tavuk</span>
+                  <span class="gram-chip">820 gr Çiğ Patates</span>
+                  <span class="gram-chip">Haşlama Sebze Ayrı</span>
+                </div>
+                Kaplara sadece tavuk ve patates <strong>3 eşit parça</strong> konur; haşlanmış sebze ayrı kapta yanda durur.
+              </div>
+            </div>
 
-          <div class="dots" id="carousel-dots">
-            <button type="button" class="dot active" aria-label="1. seçenek" onclick="goToSlide(0)"></button>
-            <button type="button" class="dot" aria-label="2. seçenek" onclick="goToSlide(1)"></button>
-            <button type="button" class="dot" aria-label="3. seçenek" onclick="goToSlide(2)"></button>
+            <!-- Slide 3 -->
+            <div class="slide">
+              <div class="slide-top-label">
+                <span>3. Patatessiz — Basmati Pirinçli</span>
+                <span class="step">3 / 3</span>
+              </div>
+              <img src="3.jpg" alt="3 eşit kap tavuk, sebze ve 180 gr basmati pirinç" />
+              <div class="slide-caption">
+                <div class="gram-row">
+                  <span class="gram-chip">750 gr Tavuk</span>
+                  <span class="gram-chip">180 gr Çiğ Basmati</span>
+                  <span class="gram-chip">Sebze</span>
+                </div>
+                Patates kullanılmaz. Tavuk, sebze ve pişmiş basmati pilav <strong>3 eşit kaba</strong> bölünür.
+              </div>
+            </div>
           </div>
-
-          <label class="check-row" data-key="meal2_done">
-            <input type="checkbox" />
-            <span class="check-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            <span>
-              <span class="check-title">3 kap hazırlandı</span>
-              <span class="check-sub">Öğün 2 dolaba konuldu</span>
-            </span>
-          </label>
         </div>
-      </article>
 
-      <!-- BÖLÜM 2: ÖĞÜN 3 -->
-      <article class="card">
-        <div class="card-head amber">
-          <h2 class="card-title">Öğün 3 (Tek Büyük Kap - Bölünmeyecek!)</h2>
+        <div class="carousel-controls">
+          <button class="nav-btn" onclick="moveSlide(-1)">← Önceki</button>
+          <div class="dots" id="carouselDots">
+            <button class="dot active" onclick="goToSlide(0)"></button>
+            <button class="dot" onclick="goToSlide(1)"></button>
+            <button class="dot" onclick="goToSlide(2)"></button>
+          </div>
+          <button class="nav-btn" onclick="moveSlide(1)">Sonraki →</button>
         </div>
 
-        <div class="card-body">
-          <div class="alert-banner">
-            Tek Büyük Kap • Bölünmeyecek!
-          </div>
-
-          <div class="gram-row-2" style="margin-bottom: 12px;">
-            <div class="gram-badge gram-beef">400 gr Yağsız Kıyma</div>
-            <div class="gram-badge gram-veg">Sebze Yemeği</div>
-          </div>
-
-          <p class="mom-note">
-            Tek büyük saklama kabına konur, bölünmesine gerek yok.
-          </p>
-
-          <label class="check-row" data-key="meal3_done">
-            <input type="checkbox" />
-            <span class="check-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            <span>
-              <span class="check-title">Tek büyük kap hazırlandı</span>
-              <span class="check-sub">Öğün 3 bölünmeden dolaba konuldu</span>
-            </span>
-          </label>
+        <div class="info-box">
+          Toplam <strong>3 günlük</strong> hazırlanır ve <strong>3 eşit kaba</strong> bölünür. (Parmağınla sağa-sola kaydırarak seçenekleri görebilirsin.)
         </div>
-      </article>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="meal-tag amber">3 Günlük Hazırlık</span>
+            <h2 class="card-title">Öğün 3 — Sebze Yemeği & Kıyma</h2>
+          </div>
+          <div class="pill-count warn">Tek Büyük Kap</div>
+        </div>
+
+        <ul class="simple-list">
+          <li>
+            <span>Yağsız Dana Kıyma (Çiğ tartım)</span>
+            <strong class="amt">400 gr</strong>
+          </li>
+          <li>
+            <span>Ev Tipi Sebze Yemeği</span>
+            <strong class="amt">Bol Sebze</strong>
+          </li>
+        </ul>
+
+        <div class="info-box warn" style="margin-top: 10px;">
+          <strong>3 eşit kaba bölünmeyecek.</strong> Hepsi tek bir büyük saklama kabına konacak; porsiyonlamayı ben hallediyorum.
+        </div>
+      </div>
+
     </section>
 
-    <!-- ==================== SEKME 2: ANTRENMAN ==================== -->
-    <section id="panel-workout" class="tab-panel">
-      <article class="card">
-        <div class="card-head green">
-          <h2 class="card-title">Ev Antrenmanı (Full Body)</h2>
-          <p class="card-subtitle">Dambıl ve Ayarlanabilir Bench</p>
-        </div>
-
-        <div class="card-body">
-          <div id="workout-list">
-            <label class="check-row" data-key="wo_1">
-              <input type="checkbox" />
-              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <span>
-                <span class="check-title">Dumbbell Bench Press</span>
-                <span class="check-sub">4 set x 10-12 tekrar (bench)</span>
-              </span>
-            </label>
-
-            <label class="check-row" data-key="wo_2">
-              <input type="checkbox" />
-              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <span>
-                <span class="check-title">Dumbbell Row</span>
-                <span class="check-sub">4 set x 12 tekrar (bench destekli)</span>
-              </span>
-            </label>
-
-            <label class="check-row" data-key="wo_3">
-              <input type="checkbox" />
-              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <span>
-                <span class="check-title">Dumbbell Shoulder Press</span>
-                <span class="check-sub">3 set x 10-12 tekrar</span>
-              </span>
-            </label>
-
-            <label class="check-row" data-key="wo_4">
-              <input type="checkbox" />
-              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <span>
-                <span class="check-title">Goblet Squat</span>
-                <span class="check-sub">3 set x 12-15 tekrar</span>
-              </span>
-            </label>
-
-            <label class="check-row" data-key="wo_5">
-              <input type="checkbox" />
-              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <span>
-                <span class="check-title">Dumbbell Biceps Curl</span>
-                <span class="check-sub">3 set x 12 tekrar</span>
-              </span>
-            </label>
-
-            <label class="check-row" data-key="wo_6">
-              <input type="checkbox" />
-              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <span>
-                <span class="check-title">Spinning Bike / Yürüyüş</span>
-                <span class="check-sub">25-30 dk orta tempo</span>
-              </span>
-            </label>
+    <!-- ==================== MARİNASYON ==================== -->
+    <section id="marinasyon" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="meal-tag">Toplu Tavuk Hazırlığı</span>
+            <h2 class="card-title">Tavuk Marinasyon Ölçüleri</h2>
           </div>
-
-          <button type="button" class="btn-reset" onclick="resetWorkout()">
-            Antrenmanı Sıfırla
-          </button>
         </div>
-      </article>
+        <p style="font-size: 0.9rem; color: var(--muted-light);">Tavuk gramajını seç, malzeme ölçüleri otomatik güncellensin:</p>
+        <div class="mult-row">
+          <button class="mult-btn active" onclick="setMarin(750, this)">750 gr</button>
+          <button class="mult-btn" onclick="setMarin(1000, this)">1000 gr</button>
+          <button class="mult-btn" onclick="setMarin(1500, this)">1500 gr</button>
+        </div>
+
+        <div class="recipe-card">
+          <h4>1. Teriyaki & Sarımsak (Hafif Tatlı-Tuzlu)</h4>
+          <ul class="simple-list" style="margin-top: 4px;">
+            <li><span>Teriyaki sos</span><strong class="amt" id="m-teriyaki">2.5 yemek kaşığı</strong></li>
+            <li><span>Zeytinyağı</span><strong class="amt" id="m-oil1">1 yemek kaşığı</strong></li>
+            <li><span>Sarımsak tozu / 2 diş</span><strong class="amt" id="m-garlic1">1 çay kaşığı</strong></li>
+          </ul>
+          <p>En az 20–30 dk bekletip fırına veya tavaya alabilirsin. Porsiyonluk dondurmaya uygundur.</p>
+        </div>
+
+        <div class="recipe-card">
+          <h4>2. Yoğurt & Baharat (Yumuşak Fırın)</h4>
+          <ul class="simple-list" style="margin-top: 4px;">
+            <li><span>Sade yoğurt</span><strong class="amt" id="m-yogurt">2 yemek kaşığı</strong></li>
+            <li><span>Toz kırmızı biber</span><strong class="amt" id="m-paprika">1 tatlı kaşığı</strong></li>
+            <li><span>Kekik & karabiber</span><strong class="amt" id="m-herb">1 çay kaşığı</strong></li>
+            <li><span>Zeytinyağı</span><strong class="amt" id="m-oil2">1 tatlı kaşığı</strong></li>
+          </ul>
+          <p>Özellikle tavuk göğsünün fırında kurumamasını sağlar.</p>
+        </div>
+
+        <div class="recipe-card">
+          <h4>3. Sriracha & Limon (Acılı)</h4>
+          <ul class="simple-list" style="margin-top: 4px;">
+            <li><span>Sriracha sos</span><strong class="amt" id="m-sriracha">1.5 yemek kaşığı</strong></li>
+            <li><span>Limon suyu</span><strong class="amt" id="m-lemon">1 yemek kaşığı</strong></li>
+            <li><span>Zeytinyağı</span><strong class="amt" id="m-oil3">1 tatlı kaşığı</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANTRENMAN (PROFESYONEL KOYU TEMA) ==================== -->
+    <section id="workout" class="section">
+      <div class="workout-intro">
+        <h2>4 Günlük Ev Antrenman Programı</h2>
+        <div class="equip-row">
+          <span class="equip-chip">Ayarlanabilir Sehpa</span>
+          <span class="equip-chip">2 Dambıl Barı</span>
+          <span class="equip-chip">4×5 kg · 4×2 kg · 8×1 kg</span>
+          <span class="equip-chip">Spin Bike</span>
+        </div>
+      </div>
+
+      <div class="day-selector">
+        <button class="day-btn active" onclick="selectDay('d1', this)">GÜN 1<span>Full Body</span></button>
+        <button class="day-btn" onclick="selectDay('d2', this)">GÜN 2<span>Push</span></button>
+        <button class="day-btn" onclick="selectDay('d3', this)">GÜN 3<span>Pull</span></button>
+        <button class="day-btn" onclick="selectDay('d4', this)">GÜN 4<span>Leg + Core</span></button>
+      </div>
+
+      <!-- GÜN 1 -->
+      <div id="d1" class="day-panel active">
+        <div class="protocol-note">
+          <strong>Full Body Protokolü:</strong> Tüm hareketleri hiç dinlenmeden <strong>12 tekrar</strong> yap. Tur bitince <strong>1 dakika</strong> dinlenip baştan başla. Toplam <strong>4 tur (set)</strong>. Nabız çok yükselirse hareket aralarında 10–20 sn ek dinlenme alabilirsin.
+        </div>
+
+        <div class="group-label">Ana Devre (Circuit)</div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Squat + Dumbbell Shoulder Press</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Squat'ta topuğa yüklenip dizleri dışa it, press'te karnını sıkıp beli sabit tut.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Lunge + Dumbbell Lateral Raise</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Lunge'da ön diz sabit ve içe kaçmadan in, raise yaparken omuzu değil yan omuzu kaldırdığını hisset.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Şınav</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Vücudu plank gibi düz tut, dirsekleri çok açmadan kontrollü inip göğüsle it.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Row</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Gövde sabit ve hafif öne eğik kalsın, dambılı çekerken kürek kemiğini sık.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Floor Press</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Dirsekleri yere yumuşak değdir, yukarı iterken göğsü sık ve omuzu öne yuvarlama.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Triceps Extension</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Dirsekleri sabit tut, sadece ön kol hareket etsin.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Alternating Curl</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Sallanmadan yap, dirseği sabit tutup yukarıda biceps'i sık.</p>
+        </div>
+      </div>
+
+      <!-- GÜN 2 -->
+      <div id="d2" class="day-panel">
+        <div class="group-label">Göğüs, Omuz, Triceps (Push Day)</div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Bench Press</div>
+            <span class="set-badge">3 × 12</span>
+          </div>
+          <p class="ex-cue">Kürek kemiklerini geriye alıp sabitle, göğsü şişirerek press yap.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Bench Dumbbell Fly</div>
+            <span class="set-badge">3 × 10</span>
+          </div>
+          <p class="ex-cue">Dirsek hafif kırık sabit kalsın, açarken göğsü ger, kapatırken sık.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Arnold Press</div>
+            <span class="set-badge">3 × 12</span>
+          </div>
+          <p class="ex-cue">Aşağıda avuç içi sana bakarken kontrollü çevirerek yukarı bas, beli çukurlaştırma.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Front Raise</div>
+            <span class="set-badge">3 × 12</span>
+          </div>
+          <p class="ex-cue">Ağırlığı omuz hizasını geçirme ve momentum kullanma.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Upright Row</div>
+            <span class="set-badge">3 × 12</span>
+          </div>
+          <p class="ex-cue">Dambılı gövdeye yakın çek, dirsekler bilekten yukarıda olsun.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Triceps Extension</div>
+            <span class="set-badge">3 × 15</span>
+          </div>
+          <p class="ex-cue">Dirsekleri dar tut, yukarıda triceps'i tam sık.</p>
+        </div>
+
+        <div class="group-label bench">Sehpalı Ek / Alternatif Hareketler</div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Incline Dumbbell Press <span class="ex-angle">30°–45° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Üst göğüs ve ön omuzu hedefleyen en temel hareket. Açı 45 dereceye yaklaştıkça omuz, 30 derecede kaldıkça üst göğüs daha fazla çalışır.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Incline Dumbbell Fly <span class="ex-angle">30° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Göğüs kaslarını en gergin pozisyonda esnetmek için press sonrası izole bir bitirici hareket.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Seated Overhead Dumbbell Press <span class="ex-angle">75°–80° Dik Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Sehpayı tam 90 derece değil, bir tık geride (75–80°) sabitlemek omuz eklemini daha doğal bir açıda tutar ve belini tam destekler.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Incline Skullcrusher / Overhead Extension <span class="ex-angle">30°–45° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Sehpayı hafif eğimli tutup dambılları başının arkasına doğru indirdiğinde triceps'in uzun başı (kolun arka-iç kısmı) çok daha yoğun gerilir.</p>
+        </div>
+      </div>
+
+      <!-- GÜN 3 -->
+      <div id="d3" class="day-panel">
+        <div class="group-label">Sırt ve Biceps (Pull Day)</div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Bent Over Dumbbell Row</div>
+            <span class="set-badge">4 × 10</span>
+          </div>
+          <p class="ex-cue">Bel düz ve sabit, çekişi kol değil sırt başlatsın.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Renegade Row</div>
+            <span class="set-badge">4 × 15</span>
+          </div>
+          <p class="ex-cue">Kalça sallanmasın, row yaparken core'u sık.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Romanian Deadlift</div>
+            <span class="set-badge">4 × 15</span>
+          </div>
+          <p class="ex-cue">Diz hafif kırık, kalçayı geriye it ve hamstringi hisset.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Reverse Fly Dumbbell</div>
+            <span class="set-badge">4 × 15</span>
+          </div>
+          <p class="ex-cue">Küçük ağırlıkla yap, omuzu değil arka omuzu sık.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Alternating Curl</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Yukarıda 1 saniye sık, kontrollü indir.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Hammer Curl</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Bilek nötr kalsın, dirsek öne kaçmasın.</p>
+        </div>
+
+        <div class="group-label bench">Sehpalı Ek / Alternatif Hareketler</div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Chest-Supported Dumbbell Row <span class="ex-angle">30°–45° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Göğsünü sehpaya dayayıp iki elinle dambılları kalçana doğru çek. Bel yükünü sıfırlar ve vücut salınımını engelleyerek doğrudan kanat/sırt kaslarını izole eder.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Chest-Supported Rear Delt Fly <span class="ex-angle">30°–45° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Aynı pozisyonda avuç içlerin birbirine bakacak şekilde kolları yana açarak arka omuz ve üst sırtı çalıştırır.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Incline Dumbbell Curl <span class="ex-angle">45°–60° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Sırtını sehpaya yaslayıp kollarını vücudunun gerisine sarkıtarak yaptığın biceps hareketi. Alt noktada kas tam esnediği için düşük ağırlıklarla bile yüksek hipertrofi sağlar.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Spider Curl <span class="ex-angle">45° Eğim</span></div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Chest-Supported Row pozisyonunda göğsünü sehpaya dayayıp kollarını öne sarkıtarak biceps çalışmak; hareketin tepe noktasında maksimum kasılma verir.</p>
+        </div>
+      </div>
+
+      <!-- GÜN 4 -->
+      <div id="d4" class="day-panel">
+        <div class="group-label">Bacak + Karın (Leg + Core Day)</div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Sumo Squat</div>
+            <span class="set-badge">3 × 12</span>
+          </div>
+          <p class="ex-cue">Ayaklar geniş ve parmaklar dışa bakarken dizleri dışa it.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Bodyweight Squat</div>
+            <span class="set-badge">3 × 15</span>
+          </div>
+          <p class="ex-cue">Tempo yavaş olsun, aşağıda 1 saniye bekle.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Glute Bridge</div>
+            <span class="set-badge">3 × 15</span>
+          </div>
+          <p class="ex-cue">Üstte kalçayı sert sık, belden değil kalçadan kaldır.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Wall Sit with Dumbbell</div>
+            <span class="set-badge">3 × 30 sn</span>
+          </div>
+          <p class="ex-cue">Diz 90 derece, bel duvara tam temas ve karın sıkı.</p>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <div class="ex-name">Standing Calf Raise with Pause</div>
+            <span class="set-badge">4 × 12</span>
+          </div>
+          <p class="ex-cue">Yukarıda 1–2 saniye bekle, tam esneyerek indir.</p>
+        </div>
+
+        <div class="group-label bench">Sehpalı Ek / Alternatif Hareketler</div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Bulgarian Split Squat</div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Arka ayağının üstünü düz sehpaya yerleştirip tek bacakla çömelme. Elindeki 36 kg'lık seti tek bacağa bindirerek salonlardaki ağır squat etkisini yakalamanı sağlar.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Dumbbell Hip Thrust</div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Sırtının kürek kemiği hizasını düz sehpaya yaslayıp kalça üzerine ağır bir dambıl koyarak kalça ve arka bacak (hamstring) odaklı çalışma.</p>
+        </div>
+
+        <div class="ex-card bench-card">
+          <div class="ex-top">
+            <div class="ex-name">Decline Bench Sit-Up / Reverse Crunch</div>
+            <span class="set-badge">3 × 10–12</span>
+          </div>
+          <p class="ex-cue">Sehpanın eğim mekanizması aşağı (decline) yönlü açılıyorsa ayaklar sabitlenerek karın kası direncini artırabilir; açılmıyorsa sehpanın kenarından tutunarak Bench Dragon Flag veya Leg Raise yapabilirsin.</p>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <div id="toast" class="toast"></div>
-
   <script>
-    const track = document.getElementById('carousel-track');
-    const counter = document.getElementById('carousel-counter');
-    const dots = document.querySelectorAll('#carousel-dots .dot');
-    const prevBtn = document.getElementById('arrow-prev');
-    const nextBtn = document.getElementById('arrow-next');
-    const TOTAL_SLIDES = 3;
-    let currentSlide = 0;
+    // Tab switching + theme adaptation
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
 
-    function switchTab(tab) {
-      const isMeals = tab === 'meals';
-      document.getElementById('panel-meals').classList.toggle('active', isMeals);
-      document.getElementById('panel-workout').classList.toggle('active', !isMeals);
-      document.getElementById('tab-btn-meals').classList.toggle('active', isMeals);
-      document.getElementById('tab-btn-workout').classList.toggle('active', !isMeals);
+      const badge = document.getElementById('mode-badge');
+      if (id === 'workout') {
+        document.body.classList.add('dark-mode');
+        badge.textContent = '4 Günlük Program';
+      } else {
+        document.body.classList.remove('dark-mode');
+        badge.textContent = id === 'meals' ? '3 Günlük Plan' : 'Tavuk Hazırlık';
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function updateCarouselUI(index) {
-      currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
-      counter.textContent = (currentSlide + 1) + ' / ' + TOTAL_SLIDES;
+    // Carousel for Meal 2
+    let currentSlide = 0;
+    const totalSlides = 3;
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('#carouselDots .dot');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
       dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-      prevBtn.disabled = currentSlide === 0;
-      nextBtn.disabled = currentSlide === TOTAL_SLIDES - 1;
-      try { localStorage.setItem('m2_slide_v3', String(currentSlide)); } catch (e) {}
+    }
+    function moveSlide(dir) {
+      currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateCarousel();
     }
 
-    function goToSlide(index, instant) {
-      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
-      track.scrollTo({
-        left: clamped * track.clientWidth,
-        behavior: instant ? 'auto' : 'smooth'
-      });
-      updateCarouselUI(clamped);
-    }
-
-    function moveSlide(step) {
-      goToSlide(currentSlide + step, false);
-    }
-
-    let scrollTimer;
-    track.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        if (!track.clientWidth) return;
-        const idx = Math.round(track.scrollLeft / track.clientWidth);
-        updateCarouselUI(idx);
-      }, 60);
+    let startX = 0;
+    const wrap = document.getElementById('mealCarousel');
+    wrap.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+    wrap.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 40) moveSlide(diff < 0 ? 1 : -1);
     }, { passive: true });
 
-    window.addEventListener('resize', () => goToSlide(currentSlide, true));
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1600);
+    // Marinasyon multiplier
+    function setMarin(grams, btn) {
+      document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const factor = grams / 750;
+      const fmt = (val, unit) => {
+        const num = Math.round(val * factor * 2) / 2;
+        return `${num} ${unit}`;
+      };
+      document.getElementById('m-teriyaki').textContent = fmt(2.5, 'yemek kaşığı');
+      document.getElementById('m-oil1').textContent = fmt(1, 'yemek kaşığı');
+      document.getElementById('m-garlic1').textContent = fmt(1, 'çay kaşığı');
+      document.getElementById('m-yogurt').textContent = fmt(2, 'yemek kaşığı');
+      document.getElementById('m-paprika').textContent = fmt(1, 'tatlı kaşığı');
+      document.getElementById('m-herb').textContent = fmt(1, 'çay kaşığı');
+      document.getElementById('m-oil2').textContent = fmt(1, 'tatlı kaşığı');
+      document.getElementById('m-sriracha').textContent = fmt(1.5, 'yemek kaşığı');
+      document.getElementById('m-lemon').textContent = fmt(1, 'yemek kaşığı');
+      document.getElementById('m-oil3').textContent = fmt(1, 'tatlı kaşığı');
     }
 
-    function resetWorkout() {
-      document.querySelectorAll('#workout-list .check-row').forEach(row => {
-        const input = row.querySelector('input');
-        const key = row.getAttribute('data-key');
-        input.checked = false;
-        row.classList.remove('checked');
-        try { localStorage.removeItem('chk_' + key); } catch (e) {}
-      });
-      showToast('Antrenman sıfırlandı');
+    // Workout Day Selector
+    function selectDay(dayId, btn) {
+      document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(dayId).classList.add('active');
+      btn.classList.add('active');
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        const saved = parseInt(localStorage.getItem('m2_slide_v3'), 10);
-        if (!isNaN(saved) && saved >= 0 && saved < TOTAL_SLIDES) {
-          goToSlide(saved, true);
-        } else {
-          updateCarouselUI(0);
-        }
-      } catch (e) {
-        updateCarouselUI(0);
-      }
-
-      document.querySelectorAll('.check-row').forEach(row => {
-        const input = row.querySelector('input');
-        const key = row.getAttribute('data-key');
-        try {
-          if (localStorage.getItem('chk_' + key) === '1') {
-            input.checked = true;
-            row.classList.add('checked');
-          }
-        } catch (e) {}
-
-        input.addEventListener('change', () => {
-          row.classList.toggle('checked', input.checked);
-          try { localStorage.setItem('chk_' + key, input.checked ? '1' : '0'); } catch (e) {}
-        });
-      });
-    });
   </script>
 </body>
 </html>
