@@ -4,1595 +4,874 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="1800 & Fit" />
-  <meta name="theme-color" content="#0f766e" />
-  <title>1800 Kalori Pratik Beslenme & Antrenman Asistanı</title>
-
-  <!-- iPhone Ana Ekran SVG İkonu -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='82' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='white' text-anchor='middle'%3E1800%3C/text%3E%3Ctext x='90' y='115' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23ccfbf1' text-anchor='middle'%3EKCAL %26 FIT%3C/text%3E%3C/svg%3E" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="apple-touch-icon" href="icon.png">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Yemek & Antrenman" />
+  <title>3 Günlük Yemek ve Antrenman Asistanı</title>
   <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --soft: #f0ece3;
+      --border: #dcd5c6;
+      --text: #1c221e;
+      --muted: #525c55;
+      --green: #1b6b4d;
+      --green-soft: #e9f4ef;
+      --green-border: #b3dac8;
+      --amber: #d97706;
+      --amber-dark: #9a4a06;
+      --amber-soft: #fef5e7;
+      --amber-border: #f5cfa0;
+      --shadow: 0 8px 24px rgba(28, 34, 30, 0.08);
+      --r-lg: 22px;
+      --r-md: 16px;
+      --r-sm: 12px;
+    }
+
     * {
-      -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
     body {
-      font-family: 'Inter', -apple-system', BlinkMacSystemFont, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
-      overscroll-behavior-y: none;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
-    .safe-top {
-      padding-top: max(1.1rem, env(safe-area-inset-top));
+
+    /* Üst Yapışkan Başlık */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
-    .safe-bottom {
-      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+
+    .header-wrap {
+      max-width: 500px;
+      margin: 0 auto;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    .app-title {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .top-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--soft);
+      padding: 5px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 12px 10px;
+      min-height: 48px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(27, 107, 77, 0.28);
+    }
+
+    /* Ana Alan */
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .tab-panel {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.18s ease;
     }
-    .fade-in {
-      animation: fadeIn 0.2s ease-out;
-    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
+
+    /* Kart */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .card-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-head.green {
+      background: var(--green-soft);
+      border-bottom-color: var(--green-border);
+    }
+
+    .card-head.amber {
+      background: var(--amber-soft);
+      border-bottom-color: var(--amber-border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 6px 0 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* Karusel Araç Çubuğu */
+    .carousel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .swipe-hint {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .carousel-counter {
+      background: var(--green);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .carousel-outer {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--border);
+      background: #faf8f4;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slide-head {
+      text-align: center;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .slide-sub {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* Görsel Kutusu */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--soft);
+    }
+
+    .photo-box.is-missing img {
+      display: none;
+    }
+
+    .photo-box.is-missing .photo-fallback {
+      display: flex;
+    }
+
+    /* Büyük Yüksek Kontrastlı Gramaj Rozetleri */
+    .gram-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gram-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .gram-badge {
+      padding: 11px 12px;
+      border-radius: 12px;
+      color: #ffffff;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .gram-chicken { background: #1b6b4d; }
+    .gram-potato  { background: #d97706; }
+    .gram-rice    { background: #1e40af; }
+    .gram-veg     { background: #2f5e3f; }
+    .gram-beef    { background: #7c2d12; }
+
+    /* Anneye Kısa Not */
+    .mom-note {
+      margin: 0;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Ok Tuşları ve Noktalar */
+    .nav-arrow {
+      position: absolute;
+      top: 42%;
+      z-index: 5;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-arrow.prev { left: 6px; }
+    .nav-arrow.next { right: 6px; }
+    .nav-arrow:disabled { opacity: 0.35; cursor: default; }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #cbc4b6;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .dot.active {
+      background: var(--green);
+      transform: scale(1.25);
+    }
+
+    /* Öğün 3 Uyarı Bandı */
+    .alert-banner {
+      background: var(--amber);
+      color: #ffffff;
+      border-radius: var(--r-md);
+      padding: 14px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+
+    /* Kontrol Kutuları */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--soft);
+      border: 2px solid var(--border);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      user-select: none;
+      margin-top: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-row input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .check-box {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 2.5px solid #7f786c;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-box svg {
+      width: 20px;
+      height: 20px;
+      color: #ffffff;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.15s ease;
+    }
+
+    .check-row.checked {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .check-row.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-row.checked .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-row.checked .check-title {
+      text-decoration: line-through;
+      color: #5b6660;
+    }
+
+    .check-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .check-sub {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sıfırla Butonu */
+    .btn-reset {
+      width: 100%;
+      margin-top: 16px;
+      min-height: 52px;
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #1c221e;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
+<body>
 
-  <!-- Üst Sabit Başlık & Günlük Makro Özeti -->
-  <header class="bg-gradient-to-br from-brand-900 via-brand-700 to-teal-600 text-white safe-top px-4 pb-5 rounded-b-3xl shadow-lg">
-    <div class="max-w-lg mx-auto">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-teal-50">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-            1.800 Kcal • 4 Gün Dambıl & Kardiyo Planı
-          </span>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1">Beslenme & Antrenman Asistanı</h1>
-        </div>
-        <button id="infoBtn" onclick="toggleInfoModal()" aria-label="Bilgi" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+  <!-- ÜST YAPIŞKAN BAŞLIK VE 2 SEKME -->
+  <header class="top-header">
+    <div class="header-wrap">
+      <h1 class="app-title">3 Günlük Yemek ve Antrenman Asistanı</h1>
+      <nav class="top-tabs" aria-label="Ana sekmeler">
+        <button type="button" id="tab-btn-meals" class="tab-btn active" onclick="switchTab('meals')">
+          Öğünler
         </button>
-      </div>
-
-      <!-- Canlı Makro Özet Kartları (İşaretlenen öğünlere göre güncellenir) -->
-      <div class="grid grid-cols-5 gap-1.5 bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/15">
-        <div class="bg-white/10 rounded-xl py-2 px-1 text-center">
-          <div class="text-[10px] font-medium text-teal-100">Kalori</div>
-          <div id="hdr-kcal" class="text-xs sm:text-sm font-extrabold mt-0.5 tabular-nums">0/1800</div>
-          <div class="text-[9px] text-teal-200">kcal</div>
-        </div>
-        <div class="bg-white/10 rounded-xl py-2 px-1 text-center">
-          <div class="text-[10px] font-medium text-teal-100">Protein</div>
-          <div id="hdr-protein" class="text-xs sm:text-sm font-extrabold mt-0.5 tabular-nums">0/148g</div>
-          <div class="text-[9px] text-teal-200">Hedef</div>
-        </div>
-        <div class="bg-white/10 rounded-xl py-2 px-1 text-center">
-          <div class="text-[10px] font-medium text-teal-100">Karb.</div>
-          <div id="hdr-carb" class="text-xs sm:text-sm font-extrabold mt-0.5 tabular-nums">0/162g</div>
-          <div class="text-[9px] text-teal-200">Hedef</div>
-        </div>
-        <div class="bg-white/10 rounded-xl py-2 px-1 text-center">
-          <div class="text-[10px] font-medium text-teal-100">Yağ</div>
-          <div id="hdr-fat" class="text-xs sm:text-sm font-extrabold mt-0.5 tabular-nums">0/58g</div>
-          <div class="text-[9px] text-teal-200">Hedef</div>
-        </div>
-        <div class="bg-white/10 rounded-xl py-2 px-1 text-center">
-          <div class="text-[10px] font-medium text-teal-100">Lif</div>
-          <div id="hdr-fiber" class="text-xs sm:text-sm font-extrabold mt-0.5 tabular-nums">0/30g</div>
-          <div class="text-[9px] text-teal-200">Hedef</div>
-        </div>
-      </div>
-
-      <div class="mt-2.5 flex items-center justify-between text-[11px] text-teal-100 px-1">
-        <span>☕ Kardiyo Öncesi: 1 fincan sade kahve (~2-5 kcal)</span>
-        <span class="font-semibold text-white">Laktoz Serbest</span>
-      </div>
+        <button type="button" id="tab-btn-workout" class="tab-btn" onclick="switchTab('workout')">
+          Antrenman
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- Ana İçerik Alanı -->
-  <main class="max-w-lg mx-auto px-4 pt-4">
+  <main class="container">
 
     <!-- ==================== SEKME 1: ÖĞÜNLER ==================== -->
-    <section id="tab-daily" class="tab-content fade-in space-y-4">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-        <div class="flex items-center justify-between mb-2">
-          <div>
-            <h2 class="text-sm font-bold text-slate-800">Bugünkü Beslenme İlerlemesi</h2>
-            <p id="dailyProgressText" class="text-xs text-slate-500 mt-0.5">0 / 4 öğün tamamlandı (0 kcal)</p>
+    <section id="panel-meals" class="tab-panel active">
+
+      <!-- BÖLÜM 1: ÖĞÜN 2 -->
+      <article class="card">
+        <div class="card-head green">
+          <h2 class="card-title">Öğün 2 (3 Eşit Kaba Bölünecek)</h2>
+          <p class="card-subtitle">3 Günlük Hazırlık • Yana kaydırıp 3 seçenekten birini seçin</p>
+        </div>
+
+        <div class="card-body">
+          <div class="carousel-toolbar">
+            <span class="swipe-hint">👉 Yana kaydırın veya okları kullanın</span>
+            <span id="carousel-counter" class="carousel-counter">1 / 3</span>
           </div>
-          <button onclick="resetDailyMeals()" class="text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 active:scale-95 px-3 py-1.5 rounded-xl transition">
-            Günü Sıfırla
-          </button>
-        </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="dailyProgressBar" class="h-full bg-gradient-to-r from-brand-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
 
-      <div id="dailyMealsContainer" class="space-y-3.5"></div>
-    </section>
+          <div class="carousel-outer">
+            <button type="button" id="arrow-prev" class="nav-arrow prev" aria-label="Önceki seçenek" onclick="moveSlide(-1)">‹</button>
 
-    <!-- ==================== SEKME 2: ALTERNATİFLER ==================== -->
-    <section id="tab-alternatives" class="tab-content hidden fade-in space-y-4">
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-3">
-        <!-- Öğün Tipi Seçimi -->
-        <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-          <button onclick="setAltCategory('ogle')" id="altCat-ogle" class="alt-cat-btn py-2 text-xs font-bold rounded-lg bg-white text-brand-700 shadow-sm transition">
-            Öğle (~800 kcal)
-          </button>
-          <button onclick="setAltCategory('aksam')" id="altCat-aksam" class="alt-cat-btn py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Akşam (~320 kcal)
-          </button>
-          <button onclick="setAltCategory('ara')" id="altCat-ara" class="alt-cat-btn py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Ara Öğün (~225)
-          </button>
-        </div>
+            <div id="carousel-track" class="carousel-track">
 
-        <!-- Mide Dostu / Baklagilli Filtresi -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button onclick="setAltFilter('all')" id="altFilter-all" class="alt-filter-btn shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-800 text-white transition">
-            Tümü
-          </button>
-          <button onclick="setAltFilter('safe')" id="altFilter-safe" class="alt-filter-btn shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition">
-            🌿 Gazsız & Mide Dostu
-          </button>
-          <button onclick="setAltFilter('controlled')" id="altFilter-controlled" class="alt-filter-btn shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 transition">
-            🫘 Baklagilli
-          </button>
-        </div>
-      </div>
+              <!-- SLAYT 1 -->
+              <div class="slide">
+                <div class="slide-head">
+                  <h3 class="slide-title">3 Eşit Kaba Bölünmüş</h3>
+                  <span class="slide-sub">Fırında Tavuk + Patates + Sebze</span>
+                </div>
 
-      <div id="alternativesContainer" class="space-y-3.5"></div>
-    </section>
+                <div class="photo-box">
+                  <img src="image_4b17ea.jpg" alt="3 Eşit Kaba Bölünmüş: 750 gr Tavuk, 820 gr Patates, Sebze" onerror="this.parentElement.classList.add('is-missing')" />
+                  <div class="photo-fallback">
+                    Görsel bulunamadı.<br />
+                    <code>image_4b17ea.jpg</code> dosyasını bu HTML dosyasıyla aynı klasöre koyun.
+                  </div>
+                </div>
 
-    <!-- ==================== SEKME 3: MARİNE & SOSLAR ==================== -->
-    <section id="tab-marinades" class="tab-content hidden fade-in space-y-4">
-      <div class="bg-amber-50 border border-amber-200/90 rounded-2xl p-4 shadow-sm">
-        <div class="flex items-start gap-2.5">
-          <span class="text-lg leading-none mt-0.5">❄️</span>
-          <div class="space-y-1.5">
-            <h2 class="text-sm font-bold text-amber-950">Buzlukta Saklama & Çözdürme Kuralları</h2>
-            <ul class="text-xs text-amber-900 space-y-1 list-disc pl-4 leading-relaxed">
-              <li><strong>Taze Tavuk Şartı:</strong> Daha önce dondurulmamış taze tavuk göğsünü <strong>260g'lık</strong> kilitli poşetlere bölüp soslayarak buzluğa atın (2-3 ay dayanır).</li>
-              <li><strong>Gece Boyu Çözdürme:</strong> Pişireceğiniz günden 1 gece önce tek poşeti buzluktan çıkarıp buzdolabının alt rafına indirin.</li>
-              <li><strong>Acil Durum:</strong> Kilitli poşeti ağzı kapalı şekilde <strong>soğuk musluk suyunda</strong> 30-40 dk bekletin (asla sıcak su kullanmayın).</li>
-            </ul>
+                <div class="gram-grid">
+                  <div class="gram-row-2">
+                    <div class="gram-badge gram-chicken">750 gr TAVUK</div>
+                    <div class="gram-badge gram-potato">820 gr PATATES (ÇİĞ)</div>
+                  </div>
+                  <div class="gram-badge gram-veg">SEBZE (Brokoli, Karnabahar, Havuç)</div>
+                </div>
+
+                <p class="mom-note">
+                  Hepsi birlikte fırınlanır ve 3 eşit saklama kabına bölünür.
+                </p>
+              </div>
+
+              <!-- SLAYT 2 -->
+              <div class="slide">
+                <div class="slide-head">
+                  <h3 class="slide-title">Sebzesiz (Sebze Ayrı Haşlama)</h3>
+                  <span class="slide-sub">Kaplarda Tavuk &amp; Patates • Haşlama Sebze Yanda</span>
+                </div>
+
+                <div class="photo-box">
+                  <img src="image_4b180a.jpg" alt="Sebzesiz (Sebze Ayrı Haşlama): Tavuk, Patates ve ayrı Haşlama Sebze" onerror="this.parentElement.classList.add('is-missing')" />
+                  <div class="photo-fallback">
+                    Görsel bulunamadı.<br />
+                    <code>image_4b180a.jpg</code> dosyasını bu HTML dosyasıyla aynı klasöre koyun.
+                  </div>
+                </div>
+
+                <div class="gram-grid">
+                  <div class="gram-row-2">
+                    <div class="gram-badge gram-chicken">750 gr TAVUK</div>
+                    <div class="gram-badge gram-potato">820 gr PATATES (ÇİĞ)</div>
+                  </div>
+                  <div class="gram-badge gram-veg">HAŞLAMA SEBZE (Ayrı Kapta)</div>
+                </div>
+
+                <p class="mom-note">
+                  Tavuk ve patates 3 eşit kaba konur; haşlanmış sebze ayrı kapta yanda durur.
+                </p>
+              </div>
+
+              <!-- SLAYT 3 -->
+              <div class="slide">
+                <div class="slide-head">
+                  <h3 class="slide-title">Patatessiz - 180 gr Basmati Pirinçli</h3>
+                  <span class="slide-sub">3 Eşit Kap: Tavuk, Sebze &amp; Basmati</span>
+                </div>
+
+                <div class="photo-box">
+                  <img src="image_4b182b.jpg" alt="Patatessiz - 180 gr Basmati Pirinçli: Tavuk, Sebze ve Basmati Pirinç" onerror="this.parentElement.classList.add('is-missing')" />
+                  <div class="photo-fallback">
+                    Görsel bulunamadı.<br />
+                    <code>image_4b182b.jpg</code> dosyasını bu HTML dosyasıyla aynı klasöre koyun.
+                  </div>
+                </div>
+
+                <div class="gram-grid">
+                  <div class="gram-row-2">
+                    <div class="gram-badge gram-chicken">750 gr TAVUK</div>
+                    <div class="gram-badge gram-rice">180 gr BASMATİ PİRİNÇ (ÇİĞ)</div>
+                  </div>
+                  <div class="gram-badge gram-veg">SEBZE (Brokoli, Karnabahar, Havuç)</div>
+                </div>
+
+                <p class="mom-note">
+                  Tavuk, sebze ve pişmiş basmati pirinç 3 eşit kaba bölünür.
+                </p>
+              </div>
+
+            </div>
+
+            <button type="button" id="arrow-next" class="nav-arrow next" aria-label="Sonraki seçenek" onclick="moveSlide(1)">›</button>
           </div>
-        </div>
-      </div>
 
-      <div id="marinadesContainer" class="space-y-3.5"></div>
-    </section>
-
-    <!-- ==================== SEKME 4: BİM ALIŞVERİŞ LİSTESİ ==================== -->
-    <section id="tab-shopping" class="tab-content hidden fade-in space-y-4">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-        <div class="flex items-center justify-between mb-2">
-          <div>
-            <h2 class="text-sm font-bold text-slate-800">7 Günlük BİM Alışveriş Listesi</h2>
-            <p id="shoppingProgressText" class="text-xs text-slate-500 mt-0.5">0 / 0 ürün alındı</p>
+          <div class="dots" id="carousel-dots">
+            <button type="button" class="dot active" aria-label="1. seçenek" onclick="goToSlide(0)"></button>
+            <button type="button" class="dot" aria-label="2. seçenek" onclick="goToSlide(1)"></button>
+            <button type="button" class="dot" aria-label="3. seçenek" onclick="goToSlide(2)"></button>
           </div>
-          <button onclick="confirmResetShopping()" class="text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 active:scale-95 px-3 py-1.5 rounded-xl transition">
-            Listeyi Sıfırla
-          </button>
-        </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="shoppingProgressBar" class="h-full bg-gradient-to-r from-brand-600 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <p class="text-[11px] text-slate-500 mt-2.5">
-          💡 <strong>Not:</strong> Soya sosu ve fileto mezgit BİM şubesine göre değişebilir; bulunmazsa Migros/A101'den tamamlayabilirsiniz.
-        </p>
-      </div>
 
-      <div id="shoppingContainer" class="space-y-3.5"></div>
-    </section>
-
-    <!-- ==================== SEKME 5: ANTRENMAN (KORHAN BALLI 4 GÜNLÜK PROGRAM) ==================== -->
-    <section id="tab-workout" class="tab-content hidden fade-in space-y-4">
-      
-      <!-- Dahili Dinlenme / Wall Sit / Plank Kronometre & Geri Sayım Aracı -->
-      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl p-4 shadow-lg border border-slate-700/80 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span id="wtModeBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
-              Geri Sayım Sayacı
+          <label class="check-row" data-key="meal2_done">
+            <input type="checkbox" />
+            <span class="check-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </span>
-            <span id="wtLabel" class="text-xs font-semibold text-slate-300">Dinlenme (60 sn)</span>
-          </div>
-          <button onclick="toggleWidgetExpand()" id="wtCollapseBtn" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2 py-0.5 rounded">
-            Gizle/Aç
-          </button>
+            <span>
+              <span class="check-title">3 kap hazırlandı</span>
+              <span class="check-sub">Öğün 2 dolaba konuldu</span>
+            </span>
+          </label>
+        </div>
+      </article>
+
+      <!-- BÖLÜM 2: ÖĞÜN 3 -->
+      <article class="card">
+        <div class="card-head amber">
+          <h2 class="card-title">Öğün 3 (Tek Büyük Kap — Bölünmeyecek)</h2>
         </div>
 
-        <div id="wtBody" class="space-y-3">
-          <!-- Büyük Dijital Ekran -->
-          <div class="flex items-center justify-between bg-slate-950/60 px-4 py-3 rounded-2xl border border-slate-700/60">
-            <div>
-              <div id="wtDisplay" class="text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-white">
-                01:00
-              </div>
-              <div id="wtSubtext" class="text-[11px] text-slate-400 mt-0.5">
-                Hazır • Başlatmak için dokunun
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button onclick="toggleWorkoutTimer()" id="wtStartBtn" class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
-                ▶ Başlat
-              </button>
-              <button onclick="resetWorkoutTimer()" class="px-3 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-200 font-bold text-xs transition">
-                Sıfırla
-              </button>
-            </div>
+        <div class="card-body">
+          <div class="alert-banner">
+            Tek Büyük Kap • 3'e Bölünmeyecek
           </div>
 
-          <!-- Hızlı Seçim Butonları (15s, 30s Wall Sit, 60s Dinlenme, 90s Dinlenme, Plank Kronometre) -->
-          <div class="grid grid-cols-5 gap-1.5">
-            <button onclick="setCountdownPreset(15, 'Ara Dinlenme (15 sn)')" class="wt-preset py-2 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 active:scale-95 transition">
-              15 sn
-            </button>
-            <button onclick="setCountdownPreset(30, 'Wall Sit (30 sn)')" class="wt-preset py-2 px-1 rounded-xl bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-700/60 text-[11px] font-bold text-indigo-200 active:scale-95 transition">
-              30s Wall
-            </button>
-            <button onclick="setCountdownPreset(60, 'Set Dinlenmesi (60 sn)')" class="wt-preset py-2 px-1 rounded-xl bg-teal-950/80 hover:bg-teal-900 border border-teal-700/60 text-[11px] font-bold text-teal-200 active:scale-95 transition">
-              60s Dinl.
-            </button>
-            <button onclick="setCountdownPreset(90, 'Set Dinlenmesi (90 sn)')" class="wt-preset py-2 px-1 rounded-xl bg-teal-950/80 hover:bg-teal-900 border border-teal-700/60 text-[11px] font-bold text-teal-200 active:scale-95 transition">
-              90s Dinl.
-            </button>
-            <button onclick="setStopwatchMode()" class="wt-preset py-2 px-1 rounded-xl bg-amber-950/80 hover:bg-amber-900 border border-amber-700/60 text-[11px] font-bold text-amber-200 active:scale-95 transition">
-              ⏱ Plank
-            </button>
+          <div class="gram-row-2" style="margin-bottom: 12px;">
+            <div class="gram-badge gram-beef">400 gr YAĞSIZ KIYMA</div>
+            <div class="gram-badge gram-veg">SEBZE YEMEĞİ</div>
           </div>
+
+          <p class="mom-note">
+            Tüm 3 günlük yemek tek büyük saklama kabına konur, bölüştürmeyi ben hallediyorum.
+          </p>
+
+          <label class="check-row" data-key="meal3_done">
+            <input type="checkbox" />
+            <span class="check-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>
+              <span class="check-title">Tek büyük kap hazırlandı</span>
+              <span class="check-sub">Öğün 3 bölünmeden dolaba konuldu</span>
+            </span>
+          </label>
         </div>
-      </div>
+      </article>
+    </section>
 
-      <!-- Gün Seçici Sekmeler (GÜN 1, GÜN 2, GÜN 3, GÜN 4, KARDİYO & KURALLAR) -->
-      <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200/80">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="setWorkoutDay('day1')" id="woDay-day1" class="wo-day-btn shrink-0 px-3.5 py-2 text-xs font-bold rounded-xl bg-brand-700 text-white shadow-sm transition">
-            GÜN 1 • Full Body
-          </button>
-          <button onclick="setWorkoutDay('day2')" id="woDay-day2" class="wo-day-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition">
-            GÜN 2 • Push
-          </button>
-          <button onclick="setWorkoutDay('day3')" id="woDay-day3" class="wo-day-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition">
-            GÜN 3 • Pull
-          </button>
-          <button onclick="setWorkoutDay('day4')" id="woDay-day4" class="wo-day-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition">
-            GÜN 4 • Leg + Core
-          </button>
-          <button onclick="setWorkoutDay('cardio')" id="woDay-cardio" class="wo-day-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition">
-            ❤️ Kardiyo & Kurallar
+    <!-- ==================== SEKME 2: ANTRENMAN ==================== -->
+    <section id="panel-workout" class="tab-panel">
+      <article class="card">
+        <div class="card-head green">
+          <h2 class="card-title">Ev Antrenmanı (Full Body)</h2>
+          <p class="card-subtitle">Dambıl ve Ayarlanabilir Bench</p>
+        </div>
+
+        <div class="card-body">
+          <div id="workout-list">
+            <label class="check-row" data-key="wo_1">
+              <input type="checkbox" />
+              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <span>
+                <span class="check-title">Dumbbell Bench Press</span>
+                <span class="check-sub">4 set x 10-12 tekrar (bench)</span>
+              </span>
+            </label>
+
+            <label class="check-row" data-key="wo_2">
+              <input type="checkbox" />
+              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <span>
+                <span class="check-title">Dumbbell Row</span>
+                <span class="check-sub">4 set x 12 tekrar (bench destekli)</span>
+              </span>
+            </label>
+
+            <label class="check-row" data-key="wo_3">
+              <input type="checkbox" />
+              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <span>
+                <span class="check-title">Dumbbell Shoulder Press</span>
+                <span class="check-sub">3 set x 10-12 tekrar</span>
+              </span>
+            </label>
+
+            <label class="check-row" data-key="wo_4">
+              <input type="checkbox" />
+              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <span>
+                <span class="check-title">Goblet Squat</span>
+                <span class="check-sub">3 set x 12-15 tekrar</span>
+              </span>
+            </label>
+
+            <label class="check-row" data-key="wo_5">
+              <input type="checkbox" />
+              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <span>
+                <span class="check-title">Dumbbell Biceps Curl</span>
+                <span class="check-sub">3 set x 12 tekrar</span>
+              </span>
+            </label>
+
+            <label class="check-row" data-key="wo_6">
+              <input type="checkbox" />
+              <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <span>
+                <span class="check-title">Spinning Bike / Yürüyüş</span>
+                <span class="check-sub">25-30 dk orta tempo</span>
+              </span>
+            </label>
+          </div>
+
+          <button type="button" class="btn-reset" onclick="resetWorkout()">
+            Antrenmanı Sıfırla
           </button>
         </div>
-      </div>
-
-      <!-- Seçili Antrenman Günü İçeriği -->
-      <div id="workoutDayContent" class="space-y-3.5 fade-in"></div>
-
+      </article>
     </section>
 
   </main>
 
-  <!-- iPhone Alt Tab Bar Navigasyonu (5 Sekme: Öğünler, Alternatif, Marine, Market, Antrenman) -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-lg border-t border-slate-200/90 safe-bottom z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-    <div class="max-w-lg mx-auto grid grid-cols-5 px-1 pt-1.5">
-      <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center justify-center py-1 text-brand-700 transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-        </svg>
-        <span class="text-[10px] font-bold">Öğünler</span>
-      </button>
-
-      <button onclick="switchTab('alternatives')" id="nav-alternatives" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-        </svg>
-        <span class="text-[10px] font-semibold">Alternatif</span>
-      </button>
-
-      <button onclick="switchTab('marinades')" id="nav-marinades" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-        </svg>
-        <span class="text-[10px] font-semibold">Marine</span>
-      </button>
-
-      <button onclick="switchTab('shopping')" id="nav-shopping" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-        </svg>
-        <span class="text-[10px] font-semibold">Market</span>
-      </button>
-
-      <button onclick="switchTab('workout')" id="nav-workout" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        <span class="text-[10px] font-semibold">Antrenman</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Özel Onay / Bilgi Modalı (alert/confirm yerine) -->
-  <div id="customModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-xl fade-in">
-      <h3 id="modalTitle" class="text-base font-extrabold text-slate-900 mb-2">Bilgi</h3>
-      <div id="modalBody" class="text-xs text-slate-600 space-y-2 leading-relaxed mb-4"></div>
-      <div id="modalActions" class="flex justify-end gap-2"></div>
-    </div>
-  </div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    // ==================== VERİ SETLERİ ====================
+    const track = document.getElementById('carousel-track');
+    const counter = document.getElementById('carousel-counter');
+    const dots = document.querySelectorAll('#carousel-dots .dot');
+    const prevBtn = document.getElementById('arrow-prev');
+    const nextBtn = document.getElementById('arrow-next');
+    const TOTAL_SLIDES = 3;
+    let currentSlide = 0;
 
-    // 1. Günlük Temel Öğünler (1800 kcal: 148g Protein, 162g Karb, 58g Yağ, 30g Lif)
-    const DAILY_MEALS = [
-      {
-        id: 'meal-1',
-        time: 'Öğün 1 • Sabah',
-        title: 'Fıstık Ezmeli Yulaf Lapası & Haşlanmış Yumurta',
-        kcal: 450, protein: 35, carb: 36, fat: 17, fiber: 7,
-        ingredients: '40g yulaf ezmesi, 50g orman meyvesi / yarım muz, 1 tatlı kaşığı (7g) fıstık ezmesi, 4 yumurta beyazı + 2 tam yumurta.',
-        prep: 'Yumurtaları cezvede haşlayın. Yulafın üzerine sıcak su ekleyip 2-3 dk şişmesini bekleyin; içine muzu/meyveyi ezip fıstık ezmesini karıştırın.'
-      },
-      {
-        id: 'meal-2',
-        time: 'Öğün 2 • Öğle / İkindi',
-        title: 'Nohutlu & Sebzeli Tavuk / Hindi Pilav Üstü',
-        kcal: 805, protein: 78, carb: 77, fat: 18, fiber: 13,
-        ingredients: '260g tavuk göğüs (marine), 60g pirinç/bulgur, 80g haşlanmış nohut (iyi yıkanmış), 100g kabak/brokoli + yeşillik, 10g zeytinyağı.',
-        prep: 'Pirinci haşlayın. Tavada 1 tatlı kaşığı zeytinyağı ile marine tavukları kavurun; pişmeye yakın bol suyla durulanmış nohut, sebze ve kimyon/baharatları ekleyip 4-5 dk çevirin.'
-      },
-      {
-        id: 'meal-snack',
-        time: 'Ara Öğün • Meyve & Atıştırmalık',
-        title: 'Meyve & Pratik Atıştırmalık',
-        kcal: 225, protein: 4, carb: 34, fat: 8, fiber: 5,
-        ingredients: '1 orta muz (veya portakal/çilek) + 10 çiğ badem (veya 200ml sade kefir / 15g %70 bitter çikolata).',
-        prep: 'Hiç hazırlık gerektirmez. Mide hassasiyeti olan günlerde muz + çiğ badem veya çilek + sade kefir ikilisini tercih edin.'
-      },
-      {
-        id: 'meal-3',
-        time: 'Öğün 3 • Akşam',
-        title: 'Tavada Izgara Köfte, Salata & Tam Buğday Ekmeği',
-        kcal: 320, protein: 31, carb: 15, fat: 15, fiber: 5,
-        ingredients: '130g yağsız dana kıyma (köfte), 1 dilim tam buğday ekmeği (25g), 1 kase yeşillik, 5g zeytinyağı.',
-        prep: 'Kıymayı baharatlarla yoğurup yağsız yapışmaz tavada arkalı önlü kızartın. Yanında zeytinyağlı salata ve 1 dilim tam buğday ekmeği ile servis edin.'
-      }
-    ];
-
-    // 2. Alternatif Öğünler
-    const ALTERNATIVES = [
-      // Öğün 2 Alternatifleri
-      {
-        category: 'ogle', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Yoğurt Soslu & Bol Kabak-Havuçlu Tavuk Sote + Basmati Pilav',
-        kcal: 805, p: '80g', c: '83g', f: '16g', fiber: '8g',
-        ingredients: '260g tavuk göğüs, 80g pirinç, 150g kabak, 100g havuç, 2 yk süzme yoğurt, 10g zeytinyağı, toz kırmızı biber, kekik.',
-        prep: 'Pirinci sade haşlayın. Tavada tavukları kavurup doğranmış kabak ve havucu baharatlarla 6-7 dk soteleyin. Yanında süzme yoğurtla tüketin.'
-      },
-      {
-        category: 'ogle', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Ispanaklı & Kapya Biberli Kremamsı Kıymalı Makarna',
-        kcal: 800, p: '75g', c: '72g', f: '22g', fiber: '9g',
-        ingredients: '220g yağsız kıyma, 75g makarna, 150g ıspanak, 100g kapya biber, 2 yk süzme yoğurt, 8g zeytinyağı.',
-        prep: 'Makarnayı haşlayıp yarım çay bardağı suyunu ayırın. Kıymayı kavurup kapya biberi 3 dk, ıspanağı 2 dk soteleyin. Ocağı kapatıp süzme yoğurt ve makarna suyuyla kremamsı sos yapın.'
-      },
-      {
-        category: 'ogle', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Haşlanmış Patates, Köz Kapya Biber & Ton Balığı Tabağı',
-        kcal: 795, p: '71g', c: '81g', f: '19g', fiber: '9.5g',
-        ingredients: '2 kutu light ton balığı (~210g), 320g haşlanmış patates, 150g kapya biber, yeşillik, 2 yk yoğurt, 10g zeytinyağı, limon.',
-        prep: 'Patatesleri küp doğrayıp haşlayın; kapya biberleri yağsız tavada közleyip doğrayın. Yeşillik, zeytinyağı ve limonla karıştırıp yoğurtla servis edin.'
-      },
-      {
-        category: 'ogle', status: 'controlled', badgeText: '🫘 Baklagilli',
-        title: 'Kıymalı & Yeşil Mercimekli Tam Buğday Makarna',
-        kcal: 805, p: '76g', c: '74g', f: '21g', fiber: '13g',
-        ingredients: '220g yağsız kıyma, 65g tam buğday makarna, 80g haşlanmış yeşil mercimek, 100g mantar/kapya biber, 1 yk salça, kimyon.',
-        prep: 'Kıymayı sebze ve salçayla kavurun; bol suyla durulanmış yeşil mercimek, kimyon ve makarna suyunu ekleyip 2 dk sos kıvamına getirerek makarnaya ekleyin.'
-      },
-      {
-        category: 'ogle', status: 'controlled', badgeText: '🫘 Baklagilli',
-        title: 'Ton Balıklı, Nohutlu & Patatesli Dev Kase',
-        kcal: 795, p: '72g', c: '78g', f: '18g', fiber: '12g',
-        ingredients: '2 kutu light ton balığı, 250g haşlanmış patates, 80g haşlanmış nohut, 1 büyük kase yeşillik, 10g zeytinyağı, limon.',
-        prep: '5 dakikada hazır soğuk/ılık öğün. Nohutu süzgeçte bol soğuk suyla yıkayıp haşlanmış patates, ton balığı ve yeşilliklerle harmanlayın.'
-      },
-      {
-        category: 'ogle', status: 'safe', badgeText: '🌯 Pratik Dürüm',
-        title: 'Yoğurtlu & Domates Soslu Tavuk / Hindi Tantuni Dürüm',
-        kcal: 810, p: '79g', c: '76g', f: '19g', fiber: '10g',
-        ingredients: '250g ince doğranmış tavuk/hindi göğüs, 2 tam buğday lavaş, 2 yk süzme yoğurt, 100g domates + maydanoz, 10g zeytinyağı, toz biber, kimyon.',
-        prep: 'Etleri zeytinyağı, toz kırmızı biber ve kimyonla yüksek ateşte 6-7 dk kavurun. Lavaşlara yoğurt sürüp et ve domates-maydanoz karışımını sarın.'
-      },
-
-      // Öğün 3 Alternatifleri
-      {
-        category: 'aksam', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Ispanaklı & Beyaz Peynirli Tavada Yulaf Omlet',
-        kcal: 320, p: '31g', c: '17g', f: '14g', fiber: '5g',
-        ingredients: '2 tam + 3 beyaz yumurta, 20g ince yulaf ezmesi, 120g ıspanak, 35g yarım yağlı beyaz peynir, 1 domates, 4g zeytinyağı.',
-        prep: 'Tavada ıspanakları 1-2 dk söndürün. Çırpılmış yumurta ve yulaf karışımını döküp beyaz peyniri ufalayın; kapağı kapalı kısık ateşte pişirin.'
-      },
-      {
-        category: 'aksam', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Kabak Spagetti Yatağında Izgara Köfte / Tavuk & Cacık',
-        kcal: 325, p: '33g', c: '13g', f: '15g', fiber: '4g',
-        ingredients: '130g yağsız kıyma veya 140g tavuk göğüs, 200g kabak, 150g cacık (yoğurt + salatalık + nane), 6g zeytinyağı.',
-        prep: 'Eti tavada kızartıp tabağa alın. Aynı tavada jülyen/rendelenmiş kabağı 3-4 dk diri kalacak şekilde soteleyip etin altına yayın, yanında cacıkla yiyin.'
-      },
-      {
-        category: 'aksam', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Tavada Buğulama Sebzeli Mezgit / Levrek Fileto',
-        kcal: 315, p: '31g', c: '18g', f: '12g', fiber: '5.5g',
-        ingredients: '160g mezgit/levrek fileto, 100g kabak, 80g havuç, 1 domates, 1 dilim tam buğday ekmeği (25g), 7g zeytinyağı, limon.',
-        prep: 'İnce doğranmış sebzeleri tavaya dizip üzerine balığı koyun. Zeytinyağı, limon ve 3-4 yk su ekleyip kapağı kapalı 8-10 dk buğulayın.'
-      },
-      {
-        category: 'aksam', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Tavada Limonlu & Kekikli Mezgit / Levrek Fileto',
-        kcal: 315, p: '30g', c: '16g', f: '13g', fiber: '5g',
-        ingredients: '160g mezgit/levrek fileto, 1 dilim tam buğday ekmeği (25g), 1 kase yeşillik salatası, 8g zeytinyağı, limon, kekik.',
-        prep: 'Balıkları baharatlayıp yapışmaz tavada arkalı önlü 3-4 dk pişirin. Bol limonlu salata ve 1 dilim ekmekle servis edin.'
-      },
-      {
-        category: 'aksam', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: 'Tavuk Şiş / Hindi Madalyon & Köz Biber Tabağı',
-        kcal: 320, p: '33g', c: '16g', f: '12g', fiber: '5g',
-        ingredients: '140g tavuk göğüs / hindi madalyon, 1 dilim tam buğday ekmeği (25g), yeşil biber, domates, yeşillik, 7g zeytinyağı, kekik.',
-        prep: 'Eti tavada kızartırken yanına biber ve domatesleri atıp közleyin. Yeşillik ve 1 dilim ekmekle tüketin.'
-      },
-
-      // Ara Öğün Alternatifleri
-      {
-        category: 'ara', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: '1 Orta Muz + 10 Adet Çiğ Badem',
-        kcal: 220, p: '4g', c: '31g', f: '9g', fiber: '4.5g',
-        ingredients: '1 orta boy muz (~115g) + 10 adet çiğ badem (~12g).',
-        prep: 'Mideyi hiç yormayan, şişkinlik yapmayan en pratik ikili.'
-      },
-      {
-        category: 'ara', status: 'safe', badgeText: '🌿 Gazsız & Mide Dostu',
-        title: '1 Portakal / Kase Çilek + 200ml Sade Kefir',
-        kcal: 210, p: '7g', c: '28g', f: '6g', fiber: '4g',
-        ingredients: '1 orta portakal veya 1 kase çilek + 1 küçük şişe (200ml) sade kefir.',
-        prep: 'Bağırsak florasını destekler ve sindirimi rahatlatır.'
-      },
-      {
-        category: 'ara', status: 'controlled', badgeText: '🫘 Yüksek Lif',
-        title: '1 Orta Elma + 10 Çiğ Badem + 2 Kuru Kayısı',
-        kcal: 230, p: '4g', c: '36g', f: '8g', fiber: '6.5g',
-        ingredients: '1 orta elma, 10 çiğ badem, 2 kuru kayısı.',
-        prep: 'Tatlı krizlerini keser ve lif alımını yükseltir (hassas günlerde elma yerine muz tercih edilebilir).'
-      },
-      {
-        category: 'ara', status: 'safe', badgeText: '🌿 Kahve Molası',
-        title: '15g %70 Bitter Çikolata + Sade Kahve + 1 Meyve',
-        kcal: 225, p: '3g', c: '32g', f: '9g', fiber: '4g',
-        ingredients: '15g (2 kare) %70 bitter çikolata + 1 fincan sade kahve + 1 küçük muz veya portakal.',
-        prep: 'Kaloriyi aşmadan tatlı ihtiyacını karşılayan keyifli ara öğün.'
-      }
-    ];
-
-    // 3. Marinasyon & Sos Tarifleri (260g Tavuk İçin + 2 Ön Marinasyon)
-    const MARINADES = [
-      {
-        title: '1. Yoğurtlu ve Salçalı Klasik Sos',
-        kcalBadge: '+30 kcal',
-        tag: 'Lokum Kıvamı • Buzluk Dostu',
-        steps: [
-          {
-            label: '260g Tavuk İçin Karışım',
-            text: '1 yemek kaşığı yarım yağlı yoğurt, 1 çay kaşığı domates/biber salçası, 1 diş sarımsak (veya sarımsak tozu), kekik, pul biber, karabiber ve tuz. Göğüs etinin kuru kalmasını önler ve dışını nar gibi kızartır.'
-          }
-        ]
-      },
-      {
-        title: '2. Limonlu, Hardallı ve Kekikli Sos',
-        kcalBadge: '+15 kcal',
-        tag: 'Ferah & Hızlı',
-        steps: [
-          {
-            label: '260g Tavuk İçin Karışım',
-            text: 'Yarım limon suyu, 1 tatlı kaşığı hardal, bol kuru kekik, karabiber, pul biber ve tuz. Hardal ve limon asidi tavuk liflerini çok hızlı yumuşatır.'
-          }
-        ]
-      },
-      {
-        title: '3. Soda (Maden Suyu) ve Baharat Terbiyesi',
-        kcalBadge: '+5 kcal',
-        tag: 'Sıfıra Yakın Kalori',
-        steps: [
-          {
-            label: 'Pişirmeden 30 Dk Önce',
-            text: 'Yarım çay bardağı sade maden suyu, 1 çay kaşığı toz kırmızı biber, kimyon, karabiber, sarımsak tozu ve tuz. Sodayı dondurmayın; tavuğu çözdürdükten sonra pişirmeden 30-45 dk önce döküp süzerek tavaya atın.'
-          }
-        ]
-      },
-      {
-        title: '4. Fit Soya Soslu Tatlı-Ekşi Tavuk + 2 Ön Marinasyon',
-        kcalBadge: '+45 kcal',
-        tag: 'Asya Usulü Karamelize',
-        steps: [
-          {
-            label: 'Ön Marinasyon A (Klasik Asya - ~15 kcal)',
-            text: '1 tatlı kaşığı soya sosu, 1 tatlı kaşığı elma sirkesi (veya limon), sarımsak tozu, karabiber (ve varsa tutam toz zencefil). Tuz eklemeyin.'
-          },
-          {
-            label: 'Ön Marinasyon B (Soda + Soya Velveting - ~10 kcal)',
-            text: 'Yarım çay bardağı sade maden suyu, 1 tatlı kaşığı soya sosu, 1 çay kaşığı nişasta, karabiber ve sarımsak tozu. 30-45 dk bekletip süzerek kızgın tavaya atın.'
-          },
-          {
-            label: 'Tavada Son 2-3 Dk Tatlı-Ekşi Sos',
-            text: 'Tavuklar kızardıktan sonra ayrı kasede çırptığınız 1.5 yemek kaşığı soya sosu, 1 tatlı kaşığı bal, 1 yemek kaşığı elma sirkesi ve 1 çay kaşığı salçayı tavaya döküp karamelize edin (balın yanmaması için sosu mutlaka son aşamada ekleyin).'
-          }
-        ]
-      }
-    ];
-
-    // 4. 7 Günlük BİM Alışveriş Listesi
-    const SHOPPING_LIST = [
-      {
-        category: '🥩 Et, Tavuk, Balık & Yumurta',
-        items: [
-          { id: 's-1', name: 'Yumurta (45 adet: 30\'lu koli + 15\'li paket)', note: 'Her sabah 6 yumurta + akşam omletler', bim: true },
-          { id: 's-2', name: 'Taze Tavuk Göğüs (1 kg — Donmamış)', note: '260g\'lık 4 poşete bölüp marine ederek dondurmak için', bim: true },
-          { id: 's-3', name: 'Yağsız Dana Kıyma (700g)', note: 'Makarna sosu ve ızgara köfte için', bim: true },
-          { id: 's-4', name: 'Light Ton Balığı (2-4 adet konserve)', note: 'Patatesli kaseler için', bim: true },
-          { id: 's-5', name: 'Mezgit / Levrek Fileto (1 paket)', note: 'BİM şubesine göre değişebilir (yoksa ekstra tavuk/yumurta)', bim: false }
-        ]
-      },
-      {
-        category: '❄️ Dondurulmuş Ürünler',
-        items: [
-          { id: 's-6', name: 'Dondurulmuş Doğranmış Ispanak (450g)', note: 'Çözdürmeden direkt tavaya atılır', bim: true },
-          { id: 's-7', name: 'Dondurulmuş Brokoli (450g)', note: '1-2 öğünde 100g porsiyonla kullanılır', bim: true },
-          { id: 's-8', name: 'Dondurulmuş Garnitür (450g)', note: 'Tavuk sotelere pratik ekleme için', bim: true },
-          { id: 's-9', name: 'Dondurulmuş Orman Meyvesi / Çilek (350g)', note: 'Sabah sıcak yulaf lapasına katılır', bim: true }
-        ]
-      },
-      {
-        category: '🥬 Taze Sebze & Meyve',
-        items: [
-          { id: 's-10', name: 'Kabak (1 kg) & Patates (700g)', note: 'Dondurulmaya gelmez, taze alınmalı', bim: true },
-          { id: 's-11', name: 'Kapya Biber (500g) & Domates (500g)', note: 'Sote, közleme ve omlet yanları için', bim: true },
-          { id: 's-12', name: 'Salatalık (4-5 adet) & Kıvırcık Marul (1 adet)', note: 'Günlük salata ve cacık için', bim: true },
-          { id: 's-13', name: 'Muz (1 kg), Elma/Portakal (3-4 adet), Limon (3-4 adet)', note: 'Kahvaltı, ara öğün ve marinasyon için', bim: true }
-        ]
-      },
-      {
-        category: '🥛 Süt Ürünleri & Kahvaltılık',
-        items: [
-          { id: 's-14', name: 'İnce Öğütülmüş Yulaf Ezmesi (500g)', note: 'Sabah lapası ve akşam omletleri için', bim: true },
-          { id: 's-15', name: 'Süzme Yoğurt (750g) & Yarım Yağlı Beyaz Peynir (200g)', note: 'Öğle sosları, cacık ve omlet için', bim: true },
-          { id: 's-16', name: 'Şekersiz Fıstık Ezmesi & Sade Kefir (3-4 adet 200ml)', note: 'Sabah fıstık ezmesi ve ara öğün kefir', bim: true }
-        ]
-      },
-      {
-        category: '🌾 Baklagil, Tahıl & Atıştırmalık',
-        items: [
-          { id: 's-17', name: 'Konserve Haşlanmış Nohut (1 adet) & Yeşil Mercimek (1 adet)', note: 'Süzgeçte bol soğuk suyla yıkayıp 80g kullanın', bim: true },
-          { id: 's-18', name: 'Basmati Pirinç / Bulgur (500g) & Tam Buğday Makarna (500g)', note: 'Öğle karbonhidrat kaynakları', bim: true },
-          { id: 's-19', name: 'Tam Buğday Ekmeği, Çiğ Badem (100g) & Kuru Kayısı (100g)', note: 'Akşam 1 dilim ekmek ve ara öğün kuruyemiş', bim: true }
-        ]
-      },
-      {
-        category: '🫙 Sos, Baharat & Saklama',
-        items: [
-          { id: 's-20', name: 'Soya Sosu', note: 'BİM\'de yoksa Migros / A101\'den küçük şişe alın', bim: false },
-          { id: 's-21', name: 'Zeytinyağı, Elma Sirkesi, Bal, Hardal, Domates Salçası', note: 'Marinasyon ve pişirme sosları için', bim: true },
-          { id: 's-22', name: 'Kimyon, Sarımsak Tozu, Kekik, Toz Kırmızı Biber', note: 'Kimyon baklagilli öğünlerde gazı önler', bim: true },
-          { id: 's-23', name: 'Orta Boy Kilitli Buzdolabı Poşeti, Normal Poşet, Streç Film & 3\'lü Saklama Kabı', note: '260g marine tavukları dondurmak ve konserveleri saklamak için', bim: true }
-        ]
-      }
-    ];
-
-    // 5. KORHAN BALLI 4 GÜNLÜK ANTRENMAN PROGRAMI
-    const WORKOUT_DAYS = {
-      day1: {
-        title: 'GÜN 1 — Full Body (Devre / Circuit Sistemi)',
-        subtitle: '7 Hareket • 12 Tekrar • Toplam 4 Tur',
-        banner: '⚡ GÜN 1 ÖZEL KURALI: Tüm hareketleri hiç dinlenmeden 12 tekrar yap! Ardından 1 dakika dinlenip tekrar baştan tüm hareketleri yapıyoruz. Toplamda tüm egzersizleri 4 set yapıyoruz. Nabzın çok yükselirse hareketlerden sonra 10-20 sn fazladan dinlenebilirsin.',
-        totalSets: 4,
-        exercises: [
-          {
-            id: 'd1-e1',
-            name: '1. Dumbbell Squat + Dumbbell Shoulder Press',
-            scheme: '12 tekrar × 4 set',
-            cue: "Squat'ta topuğa yüklenip dizleri dışa it, press'te karnını sıkıp beli sabit tut."
-          },
-          {
-            id: 'd1-e2',
-            name: '2. Dumbbell Lunge + Dumbbell Lateral Raise',
-            scheme: '12 tekrar × 4 set',
-            cue: "Lunge'da ön diz sabit ve içe kaçmadan in, raise yaparken omuzu değil yan omuzu kaldırdığını hisset."
-          },
-          {
-            id: 'd1-e3',
-            name: '3. Şınav',
-            scheme: '12 tekrar × 4 set',
-            cue: 'Vücudu plank gibi düz tut, dirsekleri çok açmadan kontrollü inip göğüsle it.'
-          },
-          {
-            id: 'd1-e4',
-            name: '4. Dumbbell Row',
-            scheme: '12 tekrar × 4 set',
-            cue: 'Gövde sabit ve hafif öne eğik kalsın, dambılı çekerken kürek kemiğini sık.'
-          },
-          {
-            id: 'd1-e5',
-            name: '5. Dumbbell Floor Press',
-            scheme: '12 tekrar × 4 set',
-            cue: 'Dirsekleri yere yumuşak değdir, yukarı iterken göğsü sık ve omuzu öne yuvarlama.'
-          },
-          {
-            id: 'd1-e6',
-            name: '6. Dumbbell Triceps Extension',
-            scheme: '12 tekrar × 4 set',
-            cue: 'Dirsekleri sabit tut, sadece ön kol hareket etsin.'
-          },
-          {
-            id: 'd1-e7',
-            name: '7. Dumbbell Alternating Curl',
-            scheme: '12 tekrar × 4 set',
-            cue: "Sallanmadan yap, dirseği sabit tutup yukarıda biceps'i sık."
-          }
-        ]
-      },
-      day2: {
-        title: 'GÜN 2 — Göğüs, Omuz, Triceps (Push Day)',
-        subtitle: '6 Hareket • Set Arası 60-90 sn Dinlenme',
-        banner: '💡 İpucu: Ana hareketlerde ağırlığa girmeden önce kası ve eklemleri hazırlamak için 1-2 hafif ısınma seti yapabilir, ardından çalışma ağırlığına geçebilirsin.',
-        exercises: [
-          {
-            id: 'd2-e1',
-            name: '1. Dumbbell Bench Press',
-            scheme: '3 × 12 tekrar',
-            sets: 3,
-            cue: 'Kürek kemiklerini geriye alıp sabitle, göğsü şişirerek press yap.'
-          },
-          {
-            id: 'd2-e2',
-            name: '2. Bench Dumbbell Fly',
-            scheme: '3 × 10 tekrar',
-            sets: 3,
-            cue: 'Dirsek hafif kırık sabit kalsın, açarken göğsü ger, kapatırken sık.'
-          },
-          {
-            id: 'd2-e3',
-            name: '3. Arnold Press',
-            scheme: '3 × 12 tekrar',
-            sets: 3,
-            cue: 'Aşağıda avuç içi sana bakarken kontrollü çevirerek yukarı bas, beli çukurlaştırma.'
-          },
-          {
-            id: 'd2-e4',
-            name: '4. Dumbbell Front Raise',
-            scheme: '3 × 12 tekrar',
-            sets: 3,
-            cue: 'Ağırlığı omuz hizasını geçirme ve momentum kullanma.'
-          },
-          {
-            id: 'd2-e5',
-            name: '5. Dumbbell Upright Row',
-            scheme: '3 × 12 tekrar',
-            sets: 3,
-            cue: 'Dambılı gövdeye yakın çek, dirsekler bilekten yukarıda olsun.'
-          },
-          {
-            id: 'd2-e6',
-            name: '6. Dumbbell Triceps Extension',
-            scheme: '3 × 15 tekrar',
-            sets: 3,
-            cue: "Dirsekleri dar tut, yukarıda triceps'i tam sık."
-          }
-        ]
-      },
-      day3: {
-        title: 'GÜN 3 — Sırt ve Biceps (Pull Day)',
-        subtitle: '6 Hareket • Set Arası 60-90 sn Dinlenme',
-        banner: '💡 İpucu: Tüm çekiş hareketlerinde ağırlığı indirirken ortalama 2-3 saniye negatif (eksantrik) kontrol sağla ve kasın streç almasına izin ver.',
-        exercises: [
-          {
-            id: 'd3-e1',
-            name: '1. Bent Over Dumbbell Row',
-            scheme: '4 × 10 tekrar',
-            sets: 4,
-            cue: 'Bel düz ve sabit, çekişi kol değil sırt başlatsın.'
-          },
-          {
-            id: 'd3-e2',
-            name: '2. Renegade Row',
-            scheme: '4 × 15 tekrar',
-            sets: 4,
-            cue: "Kalça sallanmasın, row yaparken core'u sık."
-          },
-          {
-            id: 'd3-e3',
-            name: '3. Dumbbell Romanian Deadlift',
-            scheme: '4 × 15 tekrar',
-            sets: 4,
-            cue: 'Diz hafif kırık, kalçayı geriye it ve hamstringi hisset.'
-          },
-          {
-            id: 'd3-e4',
-            name: '4. Reverse Fly Dumbbell',
-            scheme: '4 × 15 tekrar',
-            sets: 4,
-            cue: 'Küçük ağırlıkla yap, omuzu değil arka omuzu sık.'
-          },
-          {
-            id: 'd3-e5',
-            name: '5. Dumbbell Alternating Curl',
-            scheme: '4 × 12 tekrar',
-            sets: 4,
-            cue: 'Yukarıda 1 saniye sık, kontrollü indir.'
-          },
-          {
-            id: 'd3-e6',
-            name: '6. Dumbbell Hammer Curl',
-            scheme: '4 × 12 tekrar',
-            sets: 4,
-            cue: 'Bilek nötr kalsın, dirsek öne kaçmasın.'
-          }
-        ]
-      },
-      day4: {
-        title: 'GÜN 4 — Bacak + Karın (Leg + Core Day)',
-        subtitle: '5 Hareket • Üstteki 30s Wall Sit & Plank Sayacını Kullanabilirsin',
-        banner: '⏱️ Wall Sit hareketinde üstteki sayacın "30s Wall" butonuna, kardiyo sonrası Plank setlerinde ise "⏱ Plank" kronometresine basabilirsin.',
-        exercises: [
-          {
-            id: 'd4-e1',
-            name: '1. Sumo Squat',
-            scheme: '3 × 12 tekrar',
-            sets: 3,
-            cue: 'Ayaklar geniş ve parmaklar dışa bakarken dizleri dışa it.'
-          },
-          {
-            id: 'd4-e2',
-            name: '2. Bodyweight Squat',
-            scheme: '3 × 15 tekrar',
-            sets: 3,
-            cue: 'Tempo yavaş olsun, aşağıda 1 saniye bekle.'
-          },
-          {
-            id: 'd4-e3',
-            name: '3. Dumbbell Glute Bridge',
-            scheme: '3 × 15 tekrar',
-            sets: 3,
-            cue: 'Üstte kalçayı sert sık, belden değil kalçadan kaldır.'
-          },
-          {
-            id: 'd4-e4',
-            name: '4. Wall Sit with Dumbbell',
-            scheme: '3 × 30 sn',
-            sets: 3,
-            cue: 'Diz 90 derece, bel duvara tam temas ve karın sıkı.',
-            quickTimer: { sec: 30, label: 'Wall Sit (30 sn)' }
-          },
-          {
-            id: 'd4-e5',
-            name: '5. Standing Calf Raise with Pause',
-            scheme: '4 × 12 tekrar',
-            sets: 4,
-            cue: 'Yukarıda 1-2 saniye bekle, tam esneyerek indir.'
-          }
-        ]
-      }
-    };
-
-    // ==================== DURUM YÖNETİMİ (LOCALSTORAGE) ====================
-    let state = {
-      activeTab: 'daily',
-      completedMeals: JSON.parse(localStorage.getItem('fit_completedMeals') || '[]'),
-      checkedShopping: JSON.parse(localStorage.getItem('fit_checkedShopping') || '[]'),
-      completedSets: JSON.parse(localStorage.getItem('fit_completedSets_v2') || '[]'),
-      altCategory: 'ogle',
-      altFilter: 'all',
-      workoutDay: localStorage.getItem('fit_workoutDay_v2') || 'day1'
-    };
-
-    function saveState() {
-      localStorage.setItem('fit_completedMeals', JSON.stringify(state.completedMeals));
-      localStorage.setItem('fit_checkedShopping', JSON.stringify(state.checkedShopping));
-      localStorage.setItem('fit_completedSets_v2', JSON.stringify(state.completedSets));
-      localStorage.setItem('fit_workoutDay_v2', state.workoutDay);
-    }
-
-    // ==================== SEKME DEĞİŞTİRME ====================
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-brand-700');
-        btn.classList.add('text-slate-400');
-        btn.querySelector('span').classList.remove('font-bold');
-        btn.querySelector('span').classList.add('font-semibold');
-      });
-
-      const activeBtn = document.getElementById(`nav-${tabName}`);
-      activeBtn.classList.remove('text-slate-400');
-      activeBtn.classList.add('text-brand-700');
-      activeBtn.querySelector('span').classList.remove('font-semibold');
-      activeBtn.querySelector('span').classList.add('font-bold');
-
+    function switchTab(tab) {
+      const isMeals = tab === 'meals';
+      document.getElementById('panel-meals').classList.toggle('active', isMeals);
+      document.getElementById('panel-workout').classList.toggle('active', !isMeals);
+      document.getElementById('tab-btn-meals').classList.toggle('active', isMeals);
+      document.getElementById('tab-btn-workout').classList.toggle('active', !isMeals);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== SEKME 1: ÖĞÜNLER ====================
-    function renderDailyMeals() {
-      const container = document.getElementById('dailyMealsContainer');
-      container.innerHTML = '';
+    function updateCarouselUI(index) {
+      currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
+      counter.textContent = (currentSlide + 1) + ' / ' + TOTAL_SLIDES;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === TOTAL_SLIDES - 1;
+      try { localStorage.setItem('m2_slide_v3', String(currentSlide)); } catch (e) {}
+    }
 
-      let count = 0, kcal = 0, protein = 0, carb = 0, fat = 0, fiber = 0;
-
-      DAILY_MEALS.forEach(meal => {
-        const isDone = state.completedMeals.includes(meal.id);
-        if (isDone) {
-          count++;
-          kcal += meal.kcal;
-          protein += meal.protein;
-          carb += meal.carb;
-          fat += meal.fat;
-          fiber += meal.fiber;
-        }
-
-        const card = document.createElement('div');
-        card.className = `bg-white rounded-2xl p-4 shadow-sm border transition-all ${
-          isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200/80'
-        }`;
-
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-bold uppercase tracking-wide text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">
-                  ${meal.time}
-                </span>
-                <span class="text-xs font-extrabold text-slate-700">${meal.kcal} kcal</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 mt-1.5 leading-snug ${isDone ? 'line-through text-slate-500' : ''}">
-                ${meal.title}
-              </h3>
-            </div>
-            <button onclick="toggleMeal('${meal.id}')" aria-label="Öğünü tamamla" class="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center border-2 transition active:scale-90 ${
-              isDone
-                ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                : 'border-slate-300 text-transparent hover:border-brand-500'
-            }">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-4 gap-1.5 my-3 bg-slate-50 p-2 rounded-xl border border-slate-100 text-center">
-            <div>
-              <span class="block text-[10px] text-slate-400 font-medium">Protein</span>
-              <span class="text-xs font-bold text-slate-800">${meal.protein}g</span>
-            </div>
-            <div>
-              <span class="block text-[10px] text-slate-400 font-medium">Karb</span>
-              <span class="text-xs font-bold text-slate-800">${meal.carb}g</span>
-            </div>
-            <div>
-              <span class="block text-[10px] text-slate-400 font-medium">Yağ</span>
-              <span class="text-xs font-bold text-slate-800">${meal.fat}g</span>
-            </div>
-            <div>
-              <span class="block text-[10px] text-slate-400 font-medium">Lif</span>
-              <span class="text-xs font-bold text-brand-700">${meal.fiber}g</span>
-            </div>
-          </div>
-
-          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
-            <p><strong class="text-slate-800">Malzemeler:</strong> ${meal.ingredients}</p>
-            <p class="bg-slate-50/90 p-2.5 rounded-xl border border-slate-100">
-              <strong class="text-brand-800">🍳 Hazırlanış:</strong> ${meal.prep}
-            </p>
-          </div>
-        `;
-        container.appendChild(card);
+    function goToSlide(index, instant) {
+      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
+      track.scrollTo({
+        left: clamped * track.clientWidth,
+        behavior: instant ? 'auto' : 'smooth'
       });
-
-      document.getElementById('hdr-kcal').textContent = `${kcal}/1800`;
-      document.getElementById('hdr-protein').textContent = `${protein}/148g`;
-      document.getElementById('hdr-carb').textContent = `${carb}/162g`;
-      document.getElementById('hdr-fat').textContent = `${fat}/58g`;
-      document.getElementById('hdr-fiber').textContent = `${fiber}/30g`;
-
-      const pct = Math.round((count / DAILY_MEALS.length) * 100);
-      document.getElementById('dailyProgressBar').style.width = `${pct}%`;
-      document.getElementById('dailyProgressText').textContent = `${count} / ${DAILY_MEALS.length} öğün tamamlandı (${kcal} kcal)`;
+      updateCarouselUI(clamped);
     }
 
-    function toggleMeal(id) {
-      if (state.completedMeals.includes(id)) {
-        state.completedMeals = state.completedMeals.filter(m => m !== id);
-      } else {
-        state.completedMeals.push(id);
-      }
-      saveState();
-      renderDailyMeals();
+    function moveSlide(step) {
+      goToSlide(currentSlide + step, false);
     }
 
-    function resetDailyMeals() {
-      state.completedMeals = [];
-      saveState();
-      renderDailyMeals();
+    let scrollTimer;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (!track.clientWidth) return;
+        const idx = Math.round(track.scrollLeft / track.clientWidth);
+        updateCarouselUI(idx);
+      }, 60);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => goToSlide(currentSlide, true));
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1600);
     }
 
-    // ==================== SEKME 2: ALTERNATİFLER ====================
-    function setAltCategory(cat) {
-      state.altCategory = cat;
-      document.querySelectorAll('.alt-cat-btn').forEach(btn => {
-        btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm', 'font-bold');
-        btn.classList.add('text-slate-600', 'font-semibold');
+    function resetWorkout() {
+      document.querySelectorAll('#workout-list .check-row').forEach(row => {
+        const input = row.querySelector('input');
+        const key = row.getAttribute('data-key');
+        input.checked = false;
+        row.classList.remove('checked');
+        try { localStorage.removeItem('chk_' + key); } catch (e) {}
       });
-      const active = document.getElementById(`altCat-${cat}`);
-      active.classList.remove('text-slate-600', 'font-semibold');
-      active.classList.add('bg-white', 'text-brand-700', 'shadow-sm', 'font-bold');
-      renderAlternatives();
+      showToast('Antrenman sıfırlandı');
     }
 
-    function setAltFilter(filter) {
-      state.altFilter = filter;
-      document.querySelectorAll('.alt-filter-btn').forEach(btn => {
-        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-400');
-      });
-      document.getElementById(`altFilter-${filter}`).classList.add('ring-2', 'ring-offset-1', 'ring-slate-400');
-      renderAlternatives();
-    }
-
-    function renderAlternatives() {
-      const container = document.getElementById('alternativesContainer');
-      container.innerHTML = '';
-
-      const filtered = ALTERNATIVES.filter(item => {
-        if (item.category !== state.altCategory) return false;
-        if (state.altFilter === 'all') return true;
-        return item.status === state.altFilter;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl p-6 text-center border border-slate-200/80 text-xs text-slate-500">
-            Bu filtreye uygun seçenek bulunamadı. "Tümü" filtresini seçebilirsiniz.
-          </div>
-        `;
-        return;
-      }
-
-      filtered.forEach(item => {
-        const badgeStyle = item.status === 'safe'
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : 'bg-amber-50 text-amber-800 border-amber-200';
-
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5 fade-in';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
-              ${item.badgeText}
-            </span>
-            <span class="text-xs font-extrabold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">
-              ${item.kcal} kcal
-            </span>
-          </div>
-
-          <h3 class="text-base font-bold text-slate-900 leading-snug">${item.title}</h3>
-
-          <div class="grid grid-cols-4 gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100 text-center">
-            <div><span class="block text-[10px] text-slate-400">Protein</span><span class="text-xs font-bold text-slate-800">${item.p}</span></div>
-            <div><span class="block text-[10px] text-slate-400">Karb</span><span class="text-xs font-bold text-slate-800">${item.c}</span></div>
-            <div><span class="block text-[10px] text-slate-400">Yağ</span><span class="text-xs font-bold text-slate-800">${item.f}</span></div>
-            <div><span class="block text-[10px] text-slate-400">Lif</span><span class="text-xs font-bold text-brand-700">${item.fiber}</span></div>
-          </div>
-
-          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
-            <p><strong class="text-slate-800">Malzemeler:</strong> ${item.ingredients}</p>
-            <p class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-              <strong class="text-slate-800">Hazırlanış & Not:</strong> ${item.prep}
-            </p>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    // ==================== SEKME 3: MARİNE & SOSLAR ====================
-    function renderMarinades() {
-      const container = document.getElementById('marinadesContainer');
-      container.innerHTML = '';
-
-      MARINADES.forEach(m => {
-        const stepsHtml = m.steps.map(s => `
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1">
-            <div class="text-xs font-bold text-brand-800">${s.label}</div>
-            <p class="text-xs text-slate-600 leading-relaxed">${s.text}</p>
-          </div>
-        `).join('');
-
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-slate-500">${m.tag}</span>
-            <span class="text-xs font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
-              ${m.kcalBadge}
-            </span>
-          </div>
-          <h3 class="text-base font-bold text-slate-900">${m.title}</h3>
-          <p class="text-[11px] text-slate-400 font-medium">Porsiyon Ölçüsü: 260g kuşbaşı tavuk göğüs için</p>
-          <div class="space-y-2 pt-1">${stepsHtml}</div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    // ==================== SEKME 4: BİM ALIŞVERİŞ LİSTESİ ====================
-    function renderShoppingList() {
-      const container = document.getElementById('shoppingContainer');
-      container.innerHTML = '';
-
-      let totalItems = 0;
-      let checkedCount = 0;
-
-      SHOPPING_LIST.forEach(group => {
-        const itemsHtml = group.items.map(item => {
-          totalItems++;
-          const isChecked = state.checkedShopping.includes(item.id);
-          if (isChecked) checkedCount++;
-
-          const storeBadge = item.bim
-            ? '<span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">BİM</span>'
-            : '<span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Alternatif</span>';
-
-          return `
-            <label onclick="toggleShoppingItem('${item.id}')" class="flex items-start gap-3 p-2.5 rounded-xl cursor-pointer transition select-none ${
-              isChecked ? 'bg-slate-50/80 opacity-65' : 'hover:bg-slate-50 active:bg-slate-100'
-            }">
-              <div class="mt-0.5 shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition ${
-                isChecked ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 bg-white'
-              }">
-                ${isChecked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-800 ${isChecked ? 'line-through text-slate-400' : ''}">
-                    ${item.name}
-                  </span>
-                  ${storeBadge}
-                </div>
-                <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.note}</div>
-              </div>
-            </label>
-          `;
-        }).join('');
-
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80';
-        card.innerHTML = `
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-800 px-2 pb-2 mb-1 border-b border-slate-100">
-            ${group.category}
-          </h3>
-          <div class="divide-y divide-slate-100/80">${itemsHtml}</div>
-        `;
-        container.appendChild(card);
-      });
-
-      const pct = totalItems > 0 ? Math.round((checkedCount / totalItems) * 100) : 0;
-      document.getElementById('shoppingProgressBar').style.width = `${pct}%`;
-      document.getElementById('shoppingProgressText').textContent = `${checkedCount} / ${totalItems} ürün alındı`;
-    }
-
-    function toggleShoppingItem(id) {
-      if (state.checkedShopping.includes(id)) {
-        state.checkedShopping = state.checkedShopping.filter(i => i !== id);
-      } else {
-        state.checkedShopping.push(id);
-      }
-      saveState();
-      renderShoppingList();
-    }
-
-    // ==================== SEKME 5: ANTRENMAN (KORHAN BALLI 4 GÜNLÜK PROGRAM) ====================
-    function setWorkoutDay(dayKey) {
-      state.workoutDay = dayKey;
-      saveState();
-
-      document.querySelectorAll('.wo-day-btn').forEach(btn => {
-        btn.classList.remove('bg-brand-700', 'text-white', 'shadow-sm', 'font-bold');
-        btn.classList.add('text-slate-600', 'font-semibold');
-      });
-
-      const active = document.getElementById(`woDay-${dayKey}`);
-      active.classList.remove('text-slate-600', 'font-semibold');
-      active.classList.add('bg-brand-700', 'text-white', 'shadow-sm', 'font-bold');
-
-      renderWorkoutDay();
-    }
-
-    function toggleSetCheck(setKey) {
-      if (state.completedSets.includes(setKey)) {
-        state.completedSets = state.completedSets.filter(k => k !== setKey);
-      } else {
-        state.completedSets.push(setKey);
-      }
-      saveState();
-      renderWorkoutDay();
-    }
-
-    function resetCurrentWorkoutDay(prefix) {
-      state.completedSets = state.completedSets.filter(k => !k.startsWith(prefix));
-      saveState();
-      renderWorkoutDay();
-    }
-
-    function renderWorkoutDay() {
-      const container = document.getElementById('workoutDayContent');
-      container.innerHTML = '';
-
-      if (state.workoutDay === 'cardio') {
-        renderCardioAndRules(container);
-        return;
-      }
-
-      const dayData = WORKOUT_DAYS[state.workoutDay];
-      const dayPrefix = state.workoutDay === 'day1' ? 'd1-' : state.workoutDay === 'day2' ? 'd2-' : state.workoutDay === 'day3' ? 'd3-' : 'd4-';
-
-      // Gün Başlığı ve Sıfırlama Kartı
-      const headerCard = document.createElement('div');
-      headerCard.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5';
-      headerCard.innerHTML = `
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">${dayData.title}</h2>
-            <p class="text-xs text-slate-500 mt-0.5">${dayData.subtitle}</p>
-          </div>
-          <button onclick="resetCurrentWorkoutDay('${dayPrefix}')" class="shrink-0 text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 active:scale-95 px-3 py-1.5 rounded-xl transition">
-            Günü Sıfırla
-          </button>
-        </div>
-        <div class="p-3 rounded-xl text-xs leading-relaxed ${
-          state.workoutDay === 'day1'
-            ? 'bg-amber-50 border border-amber-200 text-amber-950 font-medium'
-            : 'bg-slate-50 border border-slate-100 text-slate-600'
-        }">
-          ${dayData.banner}
-        </div>
-      `;
-      container.appendChild(headerCard);
-
-      // Egzersiz Kartları
-      dayData.exercises.forEach(ex => {
-        const numSets = ex.sets || dayData.totalSets || 4;
-        let setButtonsHtml = '';
-        let completedForEx = 0;
-
-        for (let s = 1; s <= numSets; s++) {
-          const setKey = `${ex.id}-s${s}`;
-          const isChecked = state.completedSets.includes(setKey);
-          if (isChecked) completedForEx++;
-
-          setButtonsHtml += `
-            <button onclick="toggleSetCheck('${setKey}')" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold border transition active:scale-95 flex items-center justify-center gap-1 ${
-              isChecked
-                ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs'
-                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-brand-400'
-            }">
-              <span>Set ${s}</span>
-              ${isChecked ? '✓' : ''}
-            </button>
-          `;
-        }
-
-        const allDone = completedForEx === numSets;
-        const quickTimerBtn = ex.quickTimer
-          ? `<button onclick="setCountdownPreset(${ex.quickTimer.sec}, '${ex.quickTimer.label}'); toggleWorkoutTimer();" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition">⏱ 30s Başlat</button>`
-          : '';
-
-        const card = document.createElement('div');
-        card.className = `bg-white rounded-2xl p-4 shadow-sm border transition-all space-y-2.5 ${
-          allDone ? 'border-emerald-300 bg-emerald-50/25' : 'border-slate-200/80'
-        }`;
-
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug ${allDone ? 'text-emerald-900' : ''}">
-                ${ex.name}
-              </h3>
-              <span class="inline-block mt-1 text-xs font-extrabold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">
-                ${ex.scheme}
-              </span>
-            </div>
-            ${quickTimerBtn}
-          </div>
-
-          <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed">
-            <strong class="text-slate-800">🎯 Form İpucu:</strong> ${ex.cue}
-          </p>
-
-          <div class="flex items-center gap-1.5 pt-0.5">
-            ${setButtonsHtml}
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function renderCardioAndRules(container) {
-      // Kardiyo Planlaması Kartı
-      const plankSets = [1, 2, 3].map(s => {
-        const key = `cardio-plank-s${s}`;
-        const done = state.completedSets.includes(key);
-        return `
-          <button onclick="toggleSetCheck('${key}')" class="flex-1 py-2.5 px-2 rounded-xl text-xs font-bold border transition active:scale-95 ${
-            done
-              ? 'bg-emerald-500 border-emerald-500 text-white'
-              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-brand-400'
-          }">
-            Plank Set ${s} ${done ? '✓' : ''}
-          </button>
-        `;
-      }).join('');
-
-      const cardioCard = document.createElement('div');
-      cardioCard.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3';
-      cardioCard.innerHTML = `
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-extrabold text-slate-900">❤️ Kardiyo Planlaması</h2>
-          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-            110–130 BPM
-          </span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Kardiyolarını sabah içmen gerekenleri (sade kahve/su) içtikten sonra dışarıda yürüyüş olarak tamamlayabilirsin. Sabah vaktin yoksa antrenman sonrası yapabilirsin.
-        </p>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-teal-50/80 border border-teal-200/80 p-3 rounded-xl">
-            <div class="text-[11px] font-bold text-teal-800 uppercase">Antrenman Günleri</div>
-            <div class="text-lg font-black text-teal-950 mt-0.5">30 Dakika</div>
-            <div class="text-[11px] text-teal-700">110–130 bpm nabız aralığı</div>
-          </div>
-          <div class="bg-sky-50/80 border border-sky-200/80 p-3 rounded-xl">
-            <div class="text-[11px] font-bold text-sky-800 uppercase">Off (Dinlenme) Günler</div>
-            <div class="text-lg font-black text-sky-950 mt-0.5">40 Dakika</div>
-            <div class="text-[11px] text-sky-700">110–130 bpm nabız aralığı</div>
-          </div>
-        </div>
-
-        <div class="bg-amber-50 border border-amber-200/90 p-3.5 rounded-xl space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-xs font-extrabold text-amber-950">🔥 Kardiyo Sonrası (Haftada 3 Gün)</div>
-              <div class="text-xs text-amber-900 mt-0.5"><strong>3 Set</strong> durabildiğin kadar <strong>Plank</strong> egzersizi</div>
-            </div>
-            <button onclick="setStopwatchMode(); toggleWorkoutTimer();" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 shadow-xs active:scale-95 transition">
-              ⏱ Plank Başlat
-            </button>
-          </div>
-          <div class="flex items-center gap-2">
-            ${plankSets}
-          </div>
-        </div>
-      `;
-      container.appendChild(cardioCard);
-
-      // Antrenman Uygulama Kuralları Kartı
-      const rulesCard = document.createElement('div');
-      rulesCard.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3';
-      rulesCard.innerHTML = `
-        <h2 class="text-base font-extrabold text-slate-900">📋 Antrenman Uygulama Kuralları</h2>
-        <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-            <div class="font-bold text-slate-900 mb-0.5">⏱️ Dinlenme Süreleri</div>
-            Setler arasında ortalama <strong>60-90 saniye</strong> dinlenebilirsin. Amaç tamamen toparlanmak değil, kasın çalışmaya hazır kalmasıdır.
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-            <div class="font-bold text-slate-900 mb-0.5">🔥 Isınma ve Çalışma Seti Mantığı</div>
-            Ana hareketlerde ağırlığa girmeden önce kası hazırlamak için <strong>1-2 hafif set</strong> yapabilirsin. Bu setlerde amaç yorulmak değil kası ve eklemleri harekete hazırlamaktır; sonrasında çalışma ağırlığına geçebilirsin.
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-            <div class="font-bold text-slate-900 mb-0.5">🐢 Negatif (Eksantrik) Kontrolü</div>
-            Tüm hareketlerde ağırlığı kaldırmak kadar indirirken kontrol etmek de önemlidir. Ağırlığı indirirken ortalama <strong>2-3 saniye</strong> kontrollü şekilde indir ve kasın streç almasına izin ver.
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-            <div class="font-bold text-slate-900 mb-0.5">📅 Gün Planlaması (Esneklik)</div>
-            Programda günler yazılmış olsa da bunu kendi haftana göre düzenleyebilirsin.
-          </div>
-        </div>
-      `;
-      container.appendChild(rulesCard);
-    }
-
-    // ==================== WEB AUDIO API SES & KRONOMETRE / GERİ SAYIM ====================
-    let audioCtx = null;
-
-    function playBeep(freq = 880, duration = 0.16, count = 1) {
+    document.addEventListener('DOMContentLoaded', () => {
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        for (let i = 0; i < count; i++) {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.22);
-          gain.gain.setValueAtTime(0.25, audioCtx.currentTime + i * 0.22);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.22 + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(audioCtx.currentTime + i * 0.22);
-          osc.stop(audioCtx.currentTime + i * 0.22 + duration);
-        }
-        if (navigator.vibrate) {
-          navigator.vibrate(count > 1 ? [160, 80, 160] : 120);
+        const saved = parseInt(localStorage.getItem('m2_slide_v3'), 10);
+        if (!isNaN(saved) && saved >= 0 && saved < TOTAL_SLIDES) {
+          goToSlide(saved, true);
+        } else {
+          updateCarouselUI(0);
         }
       } catch (e) {
-        // Ses engellenirse sessiz devam et
-      }
-    }
-
-    let wtState = {
-      mode: 'countdown', // 'countdown' veya 'stopwatch'
-      running: false,
-      presetSeconds: 60,
-      seconds: 60,
-      label: 'Set Dinlenmesi (60 sn)',
-      intervalId: null,
-      collapsed: false
-    };
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60).toString().padStart(2, '0');
-      const s = (sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function updateWtUI() {
-      document.getElementById('wtDisplay').textContent = formatTime(wtState.seconds);
-      document.getElementById('wtLabel').textContent = wtState.label;
-
-      const badge = document.getElementById('wtModeBadge');
-      const subtext = document.getElementById('wtSubtext');
-      const startBtn = document.getElementById('wtStartBtn');
-
-      if (wtState.mode === 'countdown') {
-        badge.textContent = 'Geri Sayım';
-        badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30';
-        subtext.textContent = wtState.running
-          ? 'Süre işliyor... Bitince sesli uyarı verir'
-          : (wtState.seconds === 0 ? '🎉 Süre doldu!' : 'Hazır • Başlatmak için dokunun');
-      } else {
-        badge.textContent = 'Serbest Kronometre';
-        badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        subtext.textContent = wtState.running
-          ? 'Plank süresi ölçülüyor...'
-          : 'Plank için başlatın, bırakınca durdurun';
+        updateCarouselUI(0);
       }
 
-      if (wtState.running) {
-        startBtn.textContent = '⏸ Durdur';
-        startBtn.className = 'px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition';
-      } else {
-        startBtn.textContent = '▶ Başlat';
-        startBtn.className = 'px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition';
-      }
-    }
-
-    function setCountdownPreset(sec, label) {
-      clearInterval(wtState.intervalId);
-      wtState.running = false;
-      wtState.mode = 'countdown';
-      wtState.presetSeconds = sec;
-      wtState.seconds = sec;
-      wtState.label = label;
-      updateWtUI();
-    }
-
-    function setStopwatchMode() {
-      clearInterval(wtState.intervalId);
-      wtState.running = false;
-      wtState.mode = 'stopwatch';
-      wtState.seconds = 0;
-      wtState.label = 'Plank Kronometresi';
-      updateWtUI();
-    }
-
-    function toggleWorkoutTimer() {
-      if (wtState.running) {
-        clearInterval(wtState.intervalId);
-        wtState.running = false;
-        updateWtUI();
-        return;
-      }
-
-      if (wtState.mode === 'countdown' && wtState.seconds === 0) {
-        wtState.seconds = wtState.presetSeconds;
-      }
-
-      playBeep(880, 0.12, 1);
-      wtState.running = true;
-      updateWtUI();
-
-      wtState.intervalId = setInterval(() => {
-        if (wtState.mode === 'countdown') {
-          if (wtState.seconds > 1) {
-            wtState.seconds--;
-            if (wtState.seconds <= 3) {
-              playBeep(660, 0.08, 1);
-            }
-            updateWtUI();
-          } else {
-            wtState.seconds = 0;
-            clearInterval(wtState.intervalId);
-            wtState.running = false;
-            playBeep(1046, 0.2, 3);
-            updateWtUI();
+      document.querySelectorAll('.check-row').forEach(row => {
+        const input = row.querySelector('input');
+        const key = row.getAttribute('data-key');
+        try {
+          if (localStorage.getItem('chk_' + key) === '1') {
+            input.checked = true;
+            row.classList.add('checked');
           }
-        } else {
-          wtState.seconds++;
-          if (wtState.seconds % 30 === 0) {
-            playBeep(880, 0.1, 1);
-          }
-          updateWtUI();
-        }
-      }, 1000);
-    }
+        } catch (e) {}
 
-    function resetWorkoutTimer() {
-      clearInterval(wtState.intervalId);
-      wtState.running = false;
-      wtState.seconds = wtState.mode === 'countdown' ? wtState.presetSeconds : 0;
-      updateWtUI();
-    }
-
-    function toggleWidgetExpand() {
-      wtState.collapsed = !wtState.collapsed;
-      const body = document.getElementById('wtBody');
-      if (wtState.collapsed) {
-        body.classList.add('hidden');
-      } else {
-        body.classList.remove('hidden');
-      }
-    }
-
-    // ==================== ÖZEL MODAL (ALERT / CONFIRM YERİNE) ====================
-    function showModal(title, bodyHtml, buttons) {
-      const modal = document.getElementById('customModal');
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = bodyHtml;
-
-      const actionsEl = document.getElementById('modalActions');
-      actionsEl.innerHTML = '';
-      buttons.forEach(btn => {
-        const b = document.createElement('button');
-        b.textContent = btn.text;
-        b.className = btn.className;
-        b.onclick = () => {
-          closeModal();
-          if (btn.onClick) btn.onClick();
-        };
-        actionsEl.appendChild(b);
+        input.addEventListener('change', () => {
+          row.classList.toggle('checked', input.checked);
+          try { localStorage.setItem('chk_' + key, input.checked ? '1' : '0'); } catch (e) {}
+        });
       });
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('customModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmResetShopping() {
-      showModal(
-        'Alışveriş Listesini Sıfırla',
-        '<p>İşaretlediğiniz tüm market ürünlerinin tikleri kaldırılacak. Emin misiniz?</p>',
-        [
-          {
-            text: 'Vazgeç',
-            className: 'px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200'
-          },
-          {
-            text: 'Evet, Sıfırla',
-            className: 'px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700',
-            onClick: () => {
-              state.checkedShopping = [];
-              saveState();
-              renderShoppingList();
-            }
-          }
-        ]
-      );
-    }
-
-    function toggleInfoModal() {
-      showModal(
-        '📱 Kullanım & iPhone Ana Ekran İpuçları',
-        `
-          <p><strong>Ana Ekrana Ekleme:</strong> GitHub Pages linkinizi Safari'de açıp alt ortadaki <strong>Paylaş (yukarı ok)</strong> simgesinden <strong>"Ana Ekrana Ekle"</strong> seçeneğine dokunun.</p>
-          <p><strong>Beslenme & Sindirim:</strong> Günlük 1.800 kcal hedefi 148g protein ve ~30g lif içerir. Nohut ve yeşil mercimeği bol soğuk suyla durulayıp yemeklere <strong>kimyon</strong> eklemek gazı önler.</p>
-          <p><strong>Antrenman & Sayaç:</strong> Antrenman sekmesindeki üst sayaçtan dinlenme (60-90 sn), Wall Sit (30 sn) ve Plank sürenizi sesli uyarılarla takip edebilirsiniz.</p>
-        `,
-        [
-          {
-            text: 'Anladım',
-            className: 'px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800'
-          }
-        ]
-      );
-    }
-
-    // ==================== BAŞLATMA ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderDailyMeals();
-      renderAlternatives();
-      renderMarinades();
-      renderShoppingList();
-      setAltFilter('all');
-      setWorkoutDay(state.workoutDay);
-      updateWtUI();
     });
   </script>
 </body>
